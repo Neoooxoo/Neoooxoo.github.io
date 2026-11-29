@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .bar nav a{text-decoration:none;font-size:17px;border-bottom:2px solid transparent;padding:2px 0}
 .bar nav{align-items:center}.sw{display:flex;gap:2px}.sw button{background:none;border:0;border-bottom:2px solid transparent;color:#fff;font:inherit;font-size:15px;padding:2px 6px;cursor:pointer;opacity:.75}.sw button:hover{opacity:1}.sw button[aria-pressed="true"]{opacity:1;border-bottom-color:var(--mint)}
 .bar nav a:hover{border-color:var(--mint)}
-main{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+main{max-width:1340px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,72px);align-items:center;min-height:100vh;padding:120px 0 60px}
 h1{font-size:clamp(40px,7vw,86px);line-height:.95;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
 .hero p{max-width:36ch;font-size:clamp(20px,2.4vw,25px);color:var(--muted)}
