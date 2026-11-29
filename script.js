@@ -6,7 +6,7 @@
     document.documentElement.lang=l;
     document.title=D[l].title;
     document.querySelectorAll('[data-i18n]').forEach(function(e){var v=D[l][e.getAttribute('data-i18n')];if(v!==undefined)e.innerHTML=v;});
-    document.querySelectorAll('[data-i18n-alt]').forEach(function(e){e.alt=D[l][e.getAttribute('data-i18n-alt')];});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(e){var v=D[l][e.getAttribute('data-i18n-aria')];if(v!==undefined)e.setAttribute('aria-label',v);});
     document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');});
     try{localStorage.setItem('lang',l);}catch(e){}
   }
