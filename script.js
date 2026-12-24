@@ -98,16 +98,44 @@ function setLanguage(lang) {
       link.href = url.href;
     });
   }
-  try { localStorage.setItem('lang', lang); } catch {}
+}
+
+const preferenceKey = 'portfolio-language';
+
+function supportedLanguage(tag) {
+  const language = tag?.toLowerCase().split('-')[0];
+  return language === 'pl' || language === 'en' ? language : undefined;
+}
+
+function startingLanguage() {
+  let saved;
+  try { saved = supportedLanguage(localStorage.getItem(preferenceKey)); } catch {}
+  const linked = supportedLanguage(new URLSearchParams(location.search).get('lang'));
+  // Local preview links carry the selection across separate file URLs.
+  const preferred = location.protocol === 'file:' ? linked || saved : saved || linked;
+  if (preferred) return preferred;
+
+  const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const tag of browserLanguages) {
+    const language = supportedLanguage(tag);
+    if (language) return language;
+  }
+  return 'pl';
 }
 
 document.querySelectorAll('.sw button').forEach(button => {
-  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  button.addEventListener('click', () => {
+    const language = button.dataset.lang;
+    setLanguage(language);
+    try { localStorage.setItem(preferenceKey, language); } catch {}
+    if (location.protocol === 'file:' && location.search) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      try { history.replaceState(null, '', url.href); } catch {}
+    }
+  });
 });
-let saved;
-try { saved = localStorage.getItem('lang'); } catch {}
-saved = new URLSearchParams(location.search).get('lang') || saved;
-setLanguage(saved === 'en' ? 'en' : 'pl');
+setLanguage(startingLanguage());
 
 const scene = document.querySelector('.scene');
 if (scene) {
