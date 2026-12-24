@@ -1,0 +1,81 @@
+<!DOCTYPE html> 
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projekty – Adam Majcherczyk</title>
+<meta name="description" content="Projekty Adama Majcherczyka. Zobacz, jak działają na komputerze i telefonie.">
+<link rel="icon" href="../img/Slime.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body class="work">
+<header class="bar">
+  <a class="brand" aria-label="Adam Majcherczyk" href="../index.html"><img src="../img/Slime.png" alt=""><span data-i18n="name">Adam Majcherczyk</span></a>
+  <nav>
+    <a href="../index.html" data-i18n="n1">O mnie</a>
+    <a href="#start" aria-current="page" data-i18n="projects">Projekty</a>
+    <a href="../index.html#kontakt" data-i18n="n3">Kontakt</a>
+    <span class="sw" role="group" aria-label="Language">
+      <button type="button" data-lang="pl">PL</button>
+      <button type="button" data-lang="en">EN</button>
+    </span>
+  </nav>
+</header>
+<main id="start">
+  <div class="work-heading">
+    <h1 data-i18n="workHeading">Projekty.</h1>
+    <div class="folder" aria-hidden="true">
+      <svg viewBox="0 0 32 24" shape-rendering="crispEdges">
+        <path fill="#23703f" d="M1 2h2V0h10v2h2v2h14v2h2v16H1z"/>
+        <path fill="#62d473" d="M3 2h10v2h2v2h14v14H3z"/>
+      </svg>
+      <img src="../img/Slime.png" alt="">
+      <svg viewBox="0 0 32 24" shape-rendering="crispEdges">
+        <path fill="#164729" d="M0 10h32v12h-2v2H2v-2H0z"/>
+        <path fill="#61ed68" d="M2 12h28v10H2z"/>
+        <path fill="#bcffb8" d="M2 12h28v2H2z"/>
+      </svg>
+    </div>
+  </div>
+  <div id="showcase"></div>
+  <noscript><a href="stem-and-still/index.html">Stem &amp; Still ↗</a></noscript>
+</main>
+<template id="project">
+  <article>
+    <div class="details">
+      <p class="kind" data-copy></p>
+      <h2></h2>
+      <p class="description" data-copy></p>
+      <p class="stack"></p>
+      <div class="links">
+        <a class="open" target="_blank" rel="noopener"><span data-i18n="open">Otwórz stronę</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="toolbar">
+        <span class="filename"></span>
+        <button type="button" data-size="desktop" aria-pressed="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M12 17v4M7 21h10"/></svg>
+          <span data-i18n="desktop">Komputer</span>
+        </button>
+        <button type="button" data-size="mobile" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg>
+          <span data-i18n="mobile">Telefon</span>
+        </button>
+      </div>
+      <div class="screen">
+        <iframe loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </article>
+</template>
+<footer><span aria-hidden="true">©</span><span data-i18n="foot">Adam Majcherczyk</span></footer>
+<script src="projects.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>

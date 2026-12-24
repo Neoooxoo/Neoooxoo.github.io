@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="Stem & Still is a fictional Portland floral studio offering seasonal bouquets, event flowers and hands-on workshops.">
+  <title>Stem & Still — Floral Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-flower" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 19C13 8 19 2 24 11c5-9 11-3 0 8Zm5 3c15-4 17 4 7 6 8 6 3 12-9 2m-6 0C9 40 4 34 12 28c-10-2-8-10 7-6m2-3C13 9 9 14 14 20m13-1c8-10 12-5 7 1"/><circle cx="24" cy="24" r="4"/><path d="M24 32v12m0-5c-3-4-7-5-10-4m10 7c3-4 6-5 9-5"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26C6 12 15 6 27 5c0 12-6 20-20 19M5 27 22 11m-10 8v-6m5 1h6"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3m12-12 3-3"/></g></symbol>
+    <symbol id="i-vase" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h12l-2 5c0 3 4 4 4 7H8c0-3 4-4 4-7l-2-5Zm6 0V6m0 5c-4 0-6-3-7-6 5 0 7 2 7 6Zm0 2c4 0 6-3 8-7-5 0-8 3-8 7Z"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top" aria-label="Stem and Still home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-flower"/></svg>
+        <span class="brand-name">Stem <i>&</i> Still<small>FLORAL STUDIO</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#services">Collection</a>
+        <a href="#seasonal-guide">Seasonal guide</a>
+        <a href="#approach">Studio craft</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-label="Floral studio highlights" aria-roledescription="carousel">
+      <div class="hero-copy">
+        <div class="hero-copy-inner" id="hero-copy" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PORTLAND, OREGON</p>
+          <h1 id="hero-title">Flowers for <em>living</em> moments.</h1>
+          <p class="hero-description" id="hero-description">Seasonal floral design for everyday gestures, memorable gatherings, and creative afternoons.</p>
+        </div>
+        <a class="button button-dark hero-button" href="#services">Explore collection <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"><img id="hero-image" src="assets/hero.jpg" alt="An airy arrangement of lavender and ivory flowers in a ribbed glass vase" fetchpriority="high"></div>
+        <div class="visual-bottom">
+          <span class="image-caption" id="image-caption">Seasonal arrangements</span>
+          <div class="slide-controls" aria-label="Slide controls">
+            <button id="prev-slide" aria-label="Previous slide"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <span id="slide-count" aria-live="polite">01 / 03</span>
+            <button id="next-slide" aria-label="Next slide"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section wrap" id="services">
+      <div class="section-heading" data-reveal>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> FLORAL COLLECTION</p><h2>Flowers & experiences</h2></div>
+        <p>Explore the studio’s bouquets, event designs, and hands-on floral sessions.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card featured-service" data-reveal>
+          <div class="card-image"><img src="assets/bouquets.jpg" alt="A hand-tied bouquet of yellow and ivory flowers wrapped in paper" loading="lazy"></div>
+          <div class="card-content"><p class="card-label">EVERYDAY FLOWERS</p><h3>Seasonal bouquets</h3><p>Artful, hand-tied stems for gifts, home, and just-because moments.</p><p class="service-note"><strong>Style</strong> Hand-tied & seasonal</p></div>
+        </article>
+        <article class="service-card compact-service" data-reveal>
+          <div class="card-image"><img src="assets/events.jpg" alt="Blush and ivory floral arrangements on an elegant event table" loading="lazy"></div>
+          <div class="card-content"><p class="card-label">GATHERINGS</p><h3>Event florals</h3><p>Personal floral styling for intimate celebrations and thoughtfully set tables.</p><p class="service-note"><strong>Focus</strong> Tables & gatherings</p></div>
+        </article>
+        <article class="service-card compact-service" data-reveal>
+          <div class="card-image"><img src="assets/workshops.jpg" alt="Hands arranging delicate flowers on a studio workbench" loading="lazy"></div>
+          <div class="card-content"><p class="card-label">STUDIO EXPERIENCES</p><h3>Floral workshops</h3><p>Learn to arrange with seasonal stems in relaxed, hands-on studio sessions.</p><p class="service-note"><strong>Format</strong> Guided arranging</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seasonal section wrap" id="seasonal-guide" data-reveal>
+      <div class="seasonal-intro"><p class="eyebrow"><span class="eyebrow-line"></span> SEASONAL GUIDE</p><h2>A year in flowers</h2><p>Explore the colors and stems that inspire each season in the studio.</p></div>
+      <div class="seasonal-explorer">
+        <div class="season-tabs" role="tablist" aria-label="Choose a season">
+          <button role="tab" id="tab-spring" aria-selected="true" aria-controls="season-panel" tabindex="0" data-season="spring">Spring</button>
+          <button role="tab" id="tab-summer" aria-selected="false" aria-controls="season-panel" tabindex="-1" data-season="summer">Summer</button>
+          <button role="tab" id="tab-autumn" aria-selected="false" aria-controls="season-panel" tabindex="-1" data-season="autumn">Autumn</button>
+          <button role="tab" id="tab-winter" aria-selected="false" aria-controls="season-panel" tabindex="-1" data-season="winter">Winter</button>
+        </div>
+        <div id="season-panel" role="tabpanel" aria-labelledby="tab-spring" tabindex="0">
+          <div class="palette" id="palette">
+            <div class="swatch"><span class="swatch-color" style="--swatch:#e7afbc" aria-hidden="true"></span><span class="swatch-name">Blush rose</span></div>
+            <div class="swatch"><span class="swatch-color" style="--swatch:#f4df9a" aria-hidden="true"></span><span class="swatch-name">Buttercream</span></div>
+            <div class="swatch"><span class="swatch-color" style="--swatch:#b8a5d1" aria-hidden="true"></span><span class="swatch-name">Lilac</span></div>
+            <div class="swatch"><span class="swatch-color" style="--swatch:#9eae83" aria-hidden="true"></span><span class="swatch-name">Fresh green</span></div>
+          </div>
+          <p class="season-description" id="season-description">Soft petals and fresh greens bring a light, airy feel to spring arrangements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach section wrap" id="approach" data-reveal>
+      <div class="approach-art" aria-hidden="true">
+        <svg viewBox="0 0 300 280" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M151 251c0-52 8-102 5-151m-5 151c-9-53-24-89-44-120m44 120c12-48 38-79 60-105M151 239c-16-29-39-45-67-58 5 25 27 42 60 49m13 7c20-30 43-44 66-52-7 24-31 42-61 47"/>
+          <path pathLength="1" d="M155 103c-24-15-35-38-22-47 8-5 16 7 22 20-1-25 8-43 19-38 12 6 5 27-4 43 20-17 37-21 42-10 5 11-14 24-38 31 22 2 33 11 28 20-6 11-25 7-42-10-4 19-16 32-27 25-8-6-4-20 10-34-21 5-39-1-39-12 1-11 20-13 51 12Z"/>
+          <path pathLength="1" d="M105 134c-21-9-33-23-26-32 6-6 15 1 23 12-3-20 1-33 10-33 10 1 11 15 5 35 15-10 28-11 32-3 5 10-12 19-32 22 12 7 16 15 11 20-7 7-18 0-23-21Zm105 13c-15-16-20-32-12-37 8-5 15 5 18 21 5-18 15-28 23-22 8 7 0 20-13 31 18-3 32 1 32 10-1 10-16 12-34 7 11 12 13 22 5 27-8 5-17-7-19-37Z"/>
+          <circle cx="157" cy="97" r="8"/><circle cx="107" cy="127" r="5"/><circle cx="216" cy="144" r="5"/>
+        </svg>
+        <span>STEM & STILL · STUDIO NOTES</span>
+      </div>
+      <div class="approach-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> STUDIO CRAFT</p><h2>The art of arranging</h2>
+        <p>Our Portland studio works with seasonal stems, shaping each arrangement by hand for a natural, sculptural finish.</p>
+        <ol class="process-list">
+          <li><span>01</span><div><strong>Select the stems</strong><p>Choose flowers and foliage with complementary colors and textures.</p></div></li>
+          <li><span>02</span><div><strong>Build the shape</strong><p>Layer focal blooms with lighter stems to create movement and balance.</p></div></li>
+          <li><span>03</span><div><strong>Finish by hand</strong><p>Trim and secure the stems, then check the arrangement from every angle.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq section wrap" id="faq" data-reveal>
+      <div><h2>Common questions</h2></div>
+      <div class="faq-list">
+        <details><summary>How do I care for cut flowers?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Use a clean vase, trim the stems at an angle, and refresh the water regularly. Keep the arrangement away from direct sun and heat.</p></details>
+        <details><summary>Which flowers are in season?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Spring often brings tulips and sweet peas, while summer features garden roses and cosmos. Explore the seasonal guide for more inspiration.</p></details>
+        <details><summary>What is included in a workshop?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Each session includes seasonal stems, a vessel or wrapping, tools to use during the class, and guided arranging time.</p></details>
+        <details><summary>Where is the studio based?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Stem & Still is a fictional floral studio based in Portland, Oregon. This portfolio concept demonstrates how a small studio could present its services.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="#top">Stem & Still</a><p>Independent floral studio · Portland, Oregon</p><a href="#top">Back to top ↑</a></div><div class="wrap footer-note"><span>Portfolio concept · Fictional business · AI-generated floral imagery</span><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div></footer>
+
+</body>
+</html>
