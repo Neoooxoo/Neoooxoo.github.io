@@ -78,7 +78,8 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.title = document.body.classList.contains('work') ? copy.workTitle : document.body.classList.contains('info') ? copy.infoTitle : copy.title;
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = copy[el.dataset.i18n];
+    const label = copy[el.dataset.i18n];
+    if (typeof label === 'string') el.textContent = label;
   });
   document.querySelectorAll('[data-label]').forEach(el => {
     el.setAttribute('aria-label', copy[el.dataset.label]);
