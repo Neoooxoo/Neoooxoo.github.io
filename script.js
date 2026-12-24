@@ -2,24 +2,15 @@ const translations = {
   "pl": {
     "title": "Adam Majcherczyk – programista",
     "n1": "O mnie",
-    "n3": "Kontakt",
     "name": "Adam Majcherczyk",
     "nameDot": "Adam Majcherczyk.",
-    "l1": "Napisz do mnie",
-    "l2": "Czego się uczę",
-    "slimeAlt": "Maskotka",
-    "mascot": "Maskotka",
-    "h2a": "O mnie.",
-    "outH": "Cechy charakteru",
-    "outP": "Szczery, spokojny pod presją, szybko się uczę, ekstrawertyk.",
-    "h2b": "Czego używam i czego się uczę.",
-    "db": "PHP, MySQL, bazy danych",
-    "know": "umiem",
-    "basics": "trochę znam, dalej się uczę",
-    "now": "uczę się teraz",
+    "h2b": "Umiejętności i nauka.",
+    "know": "korzystam",
+    "basics": "znam podstawy",
+    "now": "uczę się",
     "next": "w planach",
     "h2c": "Kontakt.",
-    "cp": "Napisz, jeśli masz pytanie.",
+    "cp": "Możesz napisać do mnie po polsku lub angielsku.",
     "foot": "Adam Majcherczyk",
     "projects": "Projekty",
     "viewWork": "Zobacz projekty",
@@ -28,29 +19,26 @@ const translations = {
     "open": "Otwórz stronę",
     "desktop": "Komputer",
     "mobile": "Telefon",
-    "preview": "Podgląd"
+    "preview": "Podgląd",
+    "info": "Informacje",
+    "infoTitle": "Informacje – Adam Majcherczyk",
+    "infoHeading": "Informacje.",
+    "intro": "Jestem programistą z Polski. Tworzę strony internetowe, a ostatnio uczę się też C++, C# i modelowania w Blenderze.",
+    "moreInfo": "Umiejętności i kontakt",
+    "jump": "Podskocz!"
   },
   "en": {
     "title": "Adam Majcherczyk – Programmer",
     "n1": "About me",
-    "n3": "Contact",
     "name": "Adam Majcherczyk",
     "nameDot": "Adam Majcherczyk.",
-    "l1": "Get in touch",
-    "l2": "What I’m learning",
-    "slimeAlt": "Mascot",
-    "mascot": "Mascot",
-    "h2a": "About me.",
-    "outH": "Character traits",
-    "outP": "Sincere, calm under pressure, a fast learner, extrovert.",
-    "h2b": "What I use and what I’m learning.",
-    "db": "PHP, MySQL, databases",
-    "know": "I know it",
-    "basics": "know the basics, still learning",
-    "now": "learning now",
-    "next": "up next",
+    "h2b": "Skills and learning.",
+    "know": "I use these",
+    "basics": "I know the basics",
+    "now": "Learning",
+    "next": "Up next",
     "h2c": "Contact.",
-    "cp": "Write to me if you have a question.",
+    "cp": "You can write to me in English or Polish.",
     "foot": "Adam Majcherczyk",
     "projects": "Projects",
     "viewWork": "View projects",
@@ -59,19 +47,25 @@ const translations = {
     "open": "Open website",
     "desktop": "Desktop",
     "mobile": "Phone",
-    "preview": "Preview"
+    "preview": "Preview",
+    "info": "Information",
+    "infoTitle": "Information – Adam Majcherczyk",
+    "infoHeading": "Information.",
+    "intro": "I’m a programmer from Poland. I build websites, and lately I’ve been learning C++, C# and 3D modeling in Blender.",
+    "moreInfo": "Skills and contact",
+    "jump": "Jump!"
   }
 };
 
 function setLanguage(lang) {
   const copy = translations[lang];
   document.documentElement.lang = lang;
-  document.title = document.body.classList.contains('work') ? copy.workTitle : copy.title;
+  document.title = document.body.classList.contains('work') ? copy.workTitle : document.body.classList.contains('info') ? copy.infoTitle : copy.title;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = copy[el.dataset.i18n];
   });
-  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-    el.alt = copy[el.dataset.i18nAlt];
+  document.querySelectorAll('[data-label]').forEach(el => {
+    el.setAttribute('aria-label', copy[el.dataset.label]);
   });
   document.querySelectorAll('.sw button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
@@ -82,6 +76,14 @@ function setLanguage(lang) {
   document.querySelectorAll('iframe[data-project]').forEach(frame => {
     frame.title = copy.preview + ' — ' + frame.dataset.project;
   });
+  // Local file previews can have separate storage per page.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href*="index.html"]').forEach(link => {
+      const url = new URL(link.href);
+      url.searchParams.set('lang', lang);
+      link.href = url.href;
+    });
+  }
   try { localStorage.setItem('lang', lang); } catch {}
 }
 
@@ -90,18 +92,31 @@ document.querySelectorAll('.sw button').forEach(button => {
 });
 let saved;
 try { saved = localStorage.getItem('lang'); } catch {}
+saved = new URLSearchParams(location.search).get('lang') || saved;
 setLanguage(saved === 'en' ? 'en' : 'pl');
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
-    }
+const scene = document.querySelector('.scene');
+if (scene) {
+  scene.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    scene.classList.add('jumping');
   });
-  document.querySelectorAll('section h2, section .row, section .lang, .contact .say, .contact p, .contact .links, .contact .mini').forEach(el => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
+  const land = event => {
+    if (event.animationName === 'hop') scene.classList.remove('jumping');
+  };
+  scene.addEventListener('animationend', land);
+  scene.addEventListener('animationcancel', land);
 }
+
+// Keep links to the old one-page sections working.
+if (scene && ['#nauka', '#kontakt'].includes(location.hash)) {
+  location.replace('information/index.html' + location.search + location.hash);
+}
+
+document.querySelectorAll('.toolbar button').forEach(button => {
+  button.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = button.closest('.preview').querySelector('iframe');
+    frame.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  });
+});

@@ -16,7 +16,7 @@
   <nav>
     <a href="#start" aria-current="page" data-i18n="n1">O mnie</a>
     <a href="projects/index.html" data-i18n="projects">Projekty</a>
-    <a href="#kontakt" data-i18n="n3">Kontakt</a>
+    <a href="information/index.html" data-i18n="info">Informacje</a>
     <span class="sw" role="group" aria-label="Language">
       <button type="button" data-lang="pl">PL</button>
       <button type="button" data-lang="en">EN</button>
@@ -25,67 +25,57 @@
 </header>
 <main>
   <div class="hero" id="start">
-    <div>
-      <h1 data-i18n="nameDot">Adam Majcherczyk</h1>
+    <div class="bio">
+      <h1 data-i18n="nameDot">Adam Majcherczyk.</h1>
+      <p data-i18n="intro">Jestem programistą z Polski. Tworzę strony internetowe, a ostatnio uczę się też C++, C# i modelowania w Blenderze.</p>
       <div class="code">
-        <div class="file"><span>AboutMe.json</span></div>
-        <pre><span class="b bl">{</span><span class="in">  "name": <span class="s">"Adam Majcherczyk"</span>,
+        <div class="file"><span aria-hidden="true">{ }</span> AboutMe.json</div>
+        <pre>{
+  "name": <span class="s">"Adam Majcherczyk"</span>,
   "country": <span class="s">"Poland"</span>,
-  "languages":
-  <span class="b">{</span>
+  "languages": {
     "Polish": <span class="s">"Native"</span>,
-    "English": <span class="s">"Advanced, fluent"</span>
-  <span class="b">}</span>,
-  "knows": [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"PHP"</span>, <span class="s">"MySQL"</span>],
-  "learning": [<span class="s">"C#"</span>, <span class="s">"C++"</span>, <span class="s">"Blender"</span>],
-  "planned": [<span class="s">"MAUI"</span>],
-  "traits":
-  <span class="b">[</span>
-    <span class="s">"Sincere"</span>,
-    <span class="s">"Calm under pressure"</span>,
-    <span class="s">"Fast learner"</span>,
-    <span class="s">"Extrovert"</span>
-  <span class="b">]</span></span><span class="b bl">}</span></pre>
+    "English": <span class="s">"Fluent"</span>
+  },
+  "traits": [
+    <span class="s">"Sincere"</span>, <span class="s">"Calm under pressure"</span>,
+    <span class="s">"Fast learner"</span>, <span class="s">"Extrovert"</span>
+  ]
+}</pre>
       </div>
       <div class="links">
         <a href="projects/index.html" class="view-work"><span data-i18n="viewWork">Zobacz projekty</span> <span aria-hidden="true">→</span></a>
-        <a href="#kontakt" data-i18n="l1">Napisz do mnie</a>
-        <a href="#nauka" data-i18n="l2">Czego się uczę</a>
+        <a href="information/index.html" data-i18n="moreInfo">Umiejętności i kontakt</a>
       </div>
     </div>
-    <figure class="slimebox">
-      <img src="img/Slime.png" alt="Maskotka" data-i18n-alt="slimeAlt">
-      <figcaption data-i18n="mascot">Maskotka</figcaption>
-    </figure>
+    <button class="slimebox scene" type="button" aria-label="Podskocz!" data-label="jump">
+      <svg class="land" viewBox="0 0 100 112" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+        <defs>
+          <path id="cloud" d="M0 10V7h4V4h6V1h10v3h4v3h6v3z"/>
+          <g id="flower">
+            <path fill="#206549" d="M0 0h1v7H0zM1 4h2V3h1v2H1zM-2 2h2v2h-2z"/>
+            <path fill="#fffde1" d="M-1 -3h3v2h2v2H2v1h-3V1h-2v-2h2z"/>
+            <path fill="#febf42" d="M0 -1h1v2H0z"/>
+          </g>
+          <g id="grass" fill="#28785a"><path d="M0 0h1v2H0zm3-2h1v3H3zM6 0h1v2H6z"/></g>
+          <path id="glint" fill="#f3ffdc" d="M0-3h1v2h2v1H1v2H0V0h-2v-1h2z"/>
+        </defs>
+        <g fill="#c8ffc1" class="sky"><use href="#cloud" x="-4" y="16"/><use href="#cloud" transform="translate(59 8) scale(.65)"/><use href="#cloud" x="80" y="31"/></g>
+        <use href="#glint" x="40" y="14"/><use href="#glint" x="12" y="48"/><use href="#glint" x="79" y="53"/>
+        <path fill="#58d979" d="M0 55h6v3h6v4h5v5h5v4h6v5h12v3h23v-5h7v-4h5v-6h5v-5h6v-6h6v-4h8v58H0z"/>
+        <path fill="#47bf79" d="M0 70h10v3h6v4h8v4h12v6h31v-6h8v-4h5v-4h5v-4h9v-3h6v40H0z"/>
+        <path fill="#328e69" d="M0 85h6v-3h5v-3h6v3h5v4h8v4h44v-4h4v-4h5v-4h7v-3h10v33H0z"/>
+        <path fill="#20674f" d="M0 92h100v20H0z"/>
+        <path fill="#389865" d="M0 94h100v4h-7v3h-4v-3H79v1h-5v-2H64v4h-6v-3H46v2h-7v-2H29v-1h-8v4h-4v-3H9v2H4v-2H0z"/>
+        <path fill="#96f46c" d="M0 90h100v4H0z"/>
+        <use href="#grass" x="1" y="88"/><use href="#grass" x="20" y="89"/><use href="#grass" x="71" y="88"/><use href="#grass" x="94" y="88"/>
+        <use href="#flower" x="12" y="84"/><use href="#flower" x="85" y="84"/><use href="#flower" transform="translate(91 86) scale(.68)"/>
+        <path class="shadow" fill="#267457" d="M29 90h42v1h4v2h-4v1H29v-1h-4v-2h4z"/>
+      </svg>
+      <span class="sprite" aria-hidden="true"></span>
+      <span class="jump-label" data-i18n="jump">Podskocz!</span>
+    </button>
   </div>
-
-  <section id="o-mnie">
-    <h2 data-i18n="h2a">O mnie</h2>
-    <div class="rows">
-      <div class="row">
-        <h3 data-i18n="outH">Cechy charakteru</h3>
-        <p data-i18n="outP">Szczery, spokojny pod presją, szybko się uczę, ekstrawertyk</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="nauka">
-    <h2 data-i18n="h2b">Czego używam i czego się uczę</h2>
-    <div class="lang"><span>HTML, CSS, JavaScript</span><small data-i18n="know">umiem</small></div>
-    <div class="lang"><span data-i18n="db">PHP, MySQL, bazy danych</span><small data-i18n="know">umiem</small></div>
-    <div class="lang new"><span>C#</span><small data-i18n="basics">trochę znam, dalej się uczę</small></div>
-    <div class="lang new"><span>C++</span><small data-i18n="now">uczę się teraz</small></div>
-    <div class="lang new"><span>Blender</span><small data-i18n="now">uczę się teraz</small></div>
-    <div class="lang new"><span>MAUI</span><small data-i18n="next">w planach</small></div>
-  </section>
-
-  <section id="kontakt" class="contact">
-    <h2 data-i18n="h2c">Kontakt</h2>
-    <div class="say"><a href="mailto:neoooxoo@gmail.com">neoooxoo@gmail.com</a></div>
-    <p data-i18n="cp">Napisz, jeśli masz pytanie</p>
-    <div class="links"><a href="https://github.com/Neoooxoo">GitHub</a></div>
-    <figure class="slimebox mini"><img src="img/Slime.png" alt="Maskotka" data-i18n-alt="slimeAlt"></figure>
-  </section>
 </main>
 <footer><span aria-hidden="true">©</span><span data-i18n="foot">Adam Majcherczyk</span></footer>
 <script src="script.js"></script>
