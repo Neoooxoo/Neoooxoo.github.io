@@ -24,8 +24,15 @@ const translations = {
     "infoTitle": "Informacje – Adam Majcherczyk",
     "infoHeading": "Informacje.",
     "intro": "Jestem programistą z Polski. Tworzę strony internetowe, a ostatnio uczę się też C++, C# i modelowania w Blenderze.",
-    "moreInfo": "Umiejętności i kontakt",
-    "jump": "Podskocz!"
+    "moreInfo": "Umiejętności i nauka",
+    "jump": "Podskocz!",
+    "traits": "Cechy charakteru.",
+    "traitsText": "Jestem ekstrawertykiem. Mówię wprost, szybko się uczę i zachowuję spokój pod presją.",
+    "emailMe": "Napisz do mnie",
+    "copy": "Kopiuj adres",
+    "copied": "Skopiowano!",
+    "selected": "Zaznaczono adres",
+    "repo": "Kod portfolio"
   },
   "en": {
     "title": "Adam Majcherczyk – Programmer",
@@ -52,8 +59,15 @@ const translations = {
     "infoTitle": "Information – Adam Majcherczyk",
     "infoHeading": "Information.",
     "intro": "I’m a programmer from Poland. I build websites, and lately I’ve been learning C++, C# and 3D modeling in Blender.",
-    "moreInfo": "Skills and contact",
-    "jump": "Jump!"
+    "moreInfo": "Skills and learning",
+    "jump": "Jump!",
+    "traits": "Character traits.",
+    "traitsText": "I’m an extrovert. I speak my mind, learn quickly and stay calm under pressure.",
+    "emailMe": "Email me",
+    "copy": "Copy address",
+    "copied": "Copied!",
+    "selected": "Address selected",
+    "repo": "Portfolio source"
   }
 };
 
@@ -108,8 +122,11 @@ if (scene) {
   scene.addEventListener('animationcancel', land);
 }
 
-// Keep links to the old one-page sections working.
-if (scene && ['#nauka', '#kontakt'].includes(location.hash)) {
+// Preserve old bookmarks when sections change pages.
+if (document.body.classList.contains('info') && location.hash === '#nauka') {
+  location.replace('../index.html' + location.search + '#nauka');
+}
+if (scene && location.hash === '#kontakt') {
   location.replace('information/index.html' + location.search + location.hash);
 }
 
@@ -120,3 +137,35 @@ document.querySelectorAll('.toolbar button').forEach(button => {
     frame.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
   });
 });
+
+const details = document.querySelector('.profile-details');
+if (details && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  details.classList.add('reveal-on-scroll');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    details.classList.remove('reveal-on-scroll');
+    observer.disconnect();
+  }, { rootMargin: '0px 0px 40px' });
+  observer.observe(details);
+}
+
+const copyButton = document.querySelector('.copy-email');
+if (copyButton) {
+  let reset;
+  copyButton.addEventListener('click', async () => {
+    const email = document.querySelector('.say a');
+    let message;
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      message = 'copied';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(email);
+      message = 'selected';
+    }
+    const label = key => translations[document.documentElement.lang][key];
+    copyButton.textContent = label(message);
+    clearTimeout(reset);
+    reset = setTimeout(() => { copyButton.textContent = label('copy'); }, 2200);
+  });
+}

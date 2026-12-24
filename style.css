@@ -34,13 +34,13 @@ body{min-height:100svh;display:flex;flex-direction:column}
 main{width:100%;flex:1}
 .bar nav a[aria-current],.sw button[aria-pressed=true]{border-color:var(--mint);font-weight:700}
 .bar :focus-visible{outline-color:white}
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,80px);padding:clamp(106px,9vw,136px) 0 64px;min-height:calc(100svh - 88px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,80px);padding:clamp(106px,9vw,136px) 0 64px;min-height:min(940px,calc(100svh - 88px))}
 .bio h1{font-size:clamp(44px,6.35vw,86px)}
 .bio p{font-size:clamp(18px,1.55vw,22px);max-width:44ch;line-height:1.48;color:var(--muted);margin:0 0 24px}
-.code{max-width:480px;background:rgba(104,132,141,.12);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.code{max-width:540px;background:rgba(104,132,141,.12);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .code .file{padding:9px 18px;font:14px/1.5 Consolas,monospace;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .code .file span{color:var(--accent);font-weight:700}
-.code pre{padding:14px 18px;font:clamp(12px,1.15vw,15px)/1.52 'Cascadia Code',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code pre{padding:14px 18px;font:clamp(12px,1.15vw,14px)/1.5 'Cascadia Code',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .code .s{color:var(--accent)}
 .bio .links{margin-top:24px;gap:12px clamp(16px,2vw,26px);font-size:clamp(16px,1.35vw,19px)}
 .view-work{font-weight:700}
@@ -146,3 +146,24 @@ main{width:100%;flex:1}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .scene:active .sprite{background-position-x:36.3636%}
 }
+
+.profile-details{margin-top:0;padding-bottom:76px}
+.traits p{max-width:38ch;color:var(--muted);font-size:clamp(18px,1.55vw,22px)}
+.contact-details .contact p{max-width:100%}
+.contact-details .say{font-size:clamp(26px,4.05vw,52px)}
+.copy-email{background:none;color:inherit;font:inherit;cursor:pointer;border:none;border-bottom:2px solid var(--emerald);padding-bottom:2px;transition:color .2s,box-shadow .2s}
+.copy-email:hover{color:var(--accent);box-shadow:0 3px 0 var(--emerald)}
+.github a{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);font-size:clamp(20px,2vw,28px);font-weight:700;text-decoration:none;color:var(--accent);transition:padding .2s}
+.github a span{color:var(--text)}
+.github a:hover{padding-left:6px;border-color:var(--accent)}
+@media(max-width:900px){
+  .contact-details .say{font-size:clamp(24px,7vw,46px)}
+  .copy-email{padding:6px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .traits p,.github a{animation:arrive .5s .15s ease-out backwards}
+  .github a+a{animation-delay:.21s}
+  .profile-details.reveal-on-scroll :is(h2,.lang,p){animation-play-state:paused}
+}
+
+@media(max-width:980px){.line-wrap{display:block;height:0}.line-wrap + .s{margin-left:4ch}}
