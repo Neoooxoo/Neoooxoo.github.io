@@ -45,13 +45,13 @@
   .work article{grid-template-columns:minmax(0,1fr)}
   .work .kind{order:0}
   .work h2{order:1;margin-bottom:20px}
-  .preview{order:2;margin:0 5px 28px 0;box-shadow:5px 5px 0 var(--emerald)}
-  .toolbar{padding:0 6px 0 12px;gap:0}
-  .toolbar button{height:44px;width:42px;justify-content:center}
-  .toolbar button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .filename{font-size:12px}
-  .screen.phone{aspect-ratio:4/5}
-  .description{order:3}
-  .stack{order:4}
-  .details .links{order:5;grid-area:auto;margin-top:18px}
+  .preview{order:5;margin:0 5px 0 0;box-shadow:5px 5px 0 var(--emerald)}
+  .toolbar{padding:0;gap:0}
+  .toolbar button{height:46px;flex:1;justify-content:center}
+  .filename{display:none}
+  .screen.phone{aspect-ratio:390/530}
+  .description{order:2}
+  .stack{order:3}
+  .details .links{order:4;grid-area:auto;margin:12px 0 22px}
+  .open{min-height:44px}
 }

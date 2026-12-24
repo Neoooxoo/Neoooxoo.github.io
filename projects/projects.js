@@ -28,24 +28,36 @@ function addProject(project, index) {
   frame.src = project.url;
   document.getElementById('showcase').append(article);
 
+  const compact = matchMedia('(max-width: 600px)');
+  let selectedSize;
+  const buttons = article.querySelectorAll('button[data-size]');
+
   function resize() {
     const phone = screen.classList.contains('phone');
     const width = phone ? 390 : 1280;
-    const scale = phone ? Math.min(screen.clientWidth / width, screen.clientHeight / 814) : screen.clientWidth / width;
+    const fitWidth = screen.clientWidth / width;
+    const scale = phone && !compact.matches ? Math.min(fitWidth, screen.clientHeight / 814) : fitWidth;
     if (!scale) return;
     frame.style.width = width + 'px';
     frame.style.height = Math.ceil(screen.clientHeight / scale) + 'px';
     frame.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
   }
-  const buttons = article.querySelectorAll('button[data-size]');
+  function updatePreview() {
+    const size = selectedSize ?? (compact.matches ? 'mobile' : 'desktop');
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.size === size));
+    }
+    screen.classList.toggle('phone', size === 'mobile');
+    resize();
+  }
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      for (const option of buttons) option.setAttribute('aria-pressed', String(button === option));
-      screen.classList.toggle('phone', button.dataset.size === 'mobile');
-      resize();
+      selectedSize = button.dataset.size;
+      updatePreview();
     });
   }
+  compact.addEventListener('change', updatePreview);
   new ResizeObserver(resize).observe(screen);
-  resize();
+  updatePreview();
 }
 projects.forEach(addProject);

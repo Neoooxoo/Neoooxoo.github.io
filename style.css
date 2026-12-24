@@ -167,3 +167,15 @@ main{width:100%;flex:1}
 }
 
 @media(max-width:980px){.line-wrap{display:block;height:0}.line-wrap + .s{margin-left:4ch}}
+
+@media (max-width:760px){
+  .bar nav a,.sw button{min-height:44px;display:inline-flex;align-items:center}
+  .bio .links{margin:0 0 24px;row-gap:6px}
+  .bio .links a,.contact .links a,.copy-email{min-height:44px;display:inline-flex;align-items:center}
+}
+
+.bio{display:flex;flex-direction:column;align-items:flex-start}
+.bio .code{width:100%}
+@media (min-width:761px){
+  .bio .bio-shortcuts{order:1}
+}
