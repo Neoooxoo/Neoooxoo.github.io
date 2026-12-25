@@ -55,3 +55,12 @@
   .details .links{order:4;grid-area:auto;margin:12px 0 22px}
   .open{min-height:44px}
 }
+
+@media (min-width:941px){
+  .work article:nth-child(even){
+    grid-template-columns:minmax(0,1.8fr) minmax(0,.88fr);
+    grid-template-areas:"preview details";
+  }
+  .work article:nth-child(even) .details{grid-area:details}
+  .work article:nth-child(even) .preview{grid-area:preview}
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ddd5d0">
+<title>Bunzo — Burgery, frytki i szejki w Amazonii</title>
+<meta name="description" content="Poznaj burgera Podwójny Bunzo, sprawdź menu i zajrzyj do naszej fikcyjnej burgerowni nad Rio Negro w Brazylii.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E🍔%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="cut" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="7" intercept="-5.55"/></feComponentTransfer></filter>
+<symbol id="face" viewBox="0 0 72 64">
+ <g stroke="currentColor" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M8 32C2 32 4 25 6 20Q12 4 36 4T66 20Q71 32 64 32Z"/>
+ <path d="M9 33Q1 37 7 42T20 42Q25 37 31 43T43 42Q48 37 54 42T66 41Q70 36 63 33M8 45Q6 58 22 59H51Q65 58 64 45"/>
+ <path d="M13 51H59" stroke-width="3"/>
+ <path d="M25 17v4M47 17v4M31 22q5 7 10 0" stroke-width="3.3"/>
+ <path d="M18 14l2 -1m13 -3h2m17 3 2 1" stroke-width="2.3"/>
+ </g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M13 2q3-4 6 0l3 7 8 1q4 1 1 5l-6 6 1 8q0 4-4 2l-6-4-7 4q-4 2-4-2l1-8-5-6q-3-4 1-5l8-1z"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#menu">Przejdź do menu</a>
+<header>
+ <a href="#home" class="logo" aria-label="Bunzo – strona główna"><svg><use href="#face"/></svg>Bunzo</a>
+ <nav aria-label="Nawigacja główna"><a href="#menu">Menu</a><a href="#gallery">Galeria</a><a href="#reviews">Opinie</a><a href="#visit">Odwiedź nas</a></nav>
+ <button class="pill info" aria-haspopup="dialog" aria-controls="drawer">Informacje <svg><use href="#plus"/></svg></button>
+</header>
+<main>
+<section id="home" aria-label="Nasze burgery">
+ <div class="palm a"></div><div class="palm b"></div>
+ <div class="stage">
+  <h1 aria-label="Bunzo"><span aria-hidden="true">B</span><span aria-hidden="true">U</span><span aria-hidden="true">N</span><span aria-hidden="true">Z</span><span aria-hidden="true">O</span></h1>
+  <div class="flying" aria-hidden="true"></div>
+  <div class="shadow"></div>
+  <div class="hero-food"><button id="hero-item" aria-label="Sprawdź skład burgera Podwójny Bunzo"><img id="dish" fetchpriority="high" src="assets/double.webp" alt="Podwójny Bunzo"></button></div>
+  <div class="dish-label" aria-live="polite">
+   <span id="dish-name">Podwójny<br>Bunzo</span>
+   <svg viewBox="0 0 120 62"><path d="M6 4C26 62 104 48 78 22C59 3 46 64 113 40M100 34l14 6-10 12"/></svg>
+  </div>
+  <button class="seal" aria-label="Wywołaj deszcz frytek" title="Wywołaj deszcz frytek">
+   <svg viewBox="0 0 144 144" aria-hidden="true">
+   <path id="sealshape"/><g class="ring"><path id="track" d="M72 72m-51 0a51 51 0 1 1 102 0a51 51 0 1 1 -102 0" fill="none"/>
+   <text><textPath href="#track" textLength="317">BURGERY ✦ FRYTKI ✦ SZEJKI ✦ </textPath></text></g>
+   <g transform="rotate(12 72 72)" fill="currentColor">
+   <ellipse cx="62" cy="63" rx="4.3" ry="10"/><ellipse cx="82" cy="63" rx="4.3" ry="10"/>
+   <path d="M47 78c9 24 43 24 50 0M43 81l8-5m42 0 8 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></g></svg>
+  </button>
+ </div>
+ <div class="hero-foot">
+  <div class="pager"><button class="circle prev" aria-label="Poprzedni burger"><svg><use href="#arrow"/></svg></button><span><b id="num">01</b> / <span id="total">07</span></span><button class="circle next" aria-label="Następny burger"><svg><use href="#arrow"/></svg></button></div>
+  <a class="pill main-cta" href="#menu">Zobacz menu <svg><use href="#arrow"/></svg></a>
+  <a class="scroll" href="#inside">Przewiń w dół <svg><use href="#arrow"/></svg></a>
+ </div>
+</section>
+<section id="inside" aria-label="Co kryje Podwójny Bunzo?">
+ <div class="build">
+ <div class="build-text"><p class="eyebrow">Nasza specjalność</p><h2>Podwójny <br>Bunzo</h2><p>Dwa cienkie kotlety wołowe z chrupiącymi brzegami, roztopiony cheddar, ogórki z naszej marynaty i porządna porcja sosu Bunzo.</p><button class="pill light" id="build-detail">Zobacz skład <svg><use href="#plus"/></svg></button></div>
+ <div class="layers" aria-hidden="true"></div>
+ </div>
+</section>
+<section id="menu" class="block">
+ <svg class="sauce" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V52Q1390 86 1365 45C1332 0 1280 16 1274 58C1266 109 1185 98 1182 56C1178 16 1120 20 1106 38Q1070 72 1025 40C950 -7 858 81 810 47S709 9 686 37C636 92 586 -1 532 39Q480 82 432 48C397 20 358 27 348 59C336 98 273 97 268 53C264 19 222 13 194 43C134 103 83 11 0 54Z"/></svg>
+ <div class="section-top reveal"><h2>Menu</h2><div class="filters" role="group" aria-label="Kategoria menu"><button aria-pressed="true">Burgery</button><button aria-pressed="false">Dodatki</button><button aria-pressed="false">Szejki</button></div></div>
+ <div class="menu-body"><div class="preview"><img src="assets/double.webp" alt=""></div><div class="items" aria-live="polite"></div></div>
+ <p class="fine">Ceny w złotych (PLN). O składniki i alergeny zapytaj obsługę.</p>
+</section>
+<section id="gallery" class="block">
+ <div class="section-top reveal"><h2>Galeria</h2><span class="hand">Dzień w Bunzo</span></div>
+ <div class="photos"></div>
+</section>
+<section id="reviews" class="block">
+ <div class="reveal"><h2>Opinie</h2><div class="stars" aria-label="5 gwiazdek"></div><div id="quote" aria-live="polite"></div></div>
+ <div class="pager"><button class="circle prev" aria-label="Poprzednia opinia"><svg><use href="#arrow"/></svg></button><span></span><button class="circle next" aria-label="Następna opinia"><svg><use href="#arrow"/></svg></button></div>
+</section>
+<section id="visit" class="block">
+ <div class="reveal"><h2>Odwiedź nas</h2><div class="details">
+ <h3>Rio Negro, stan Amazonas, Brazylia</h3><p>Wypatruj pasiastej markizy nad rzeką.</p>
+ <h3>Godziny otwarcia</h3><p>Pon. – czw. &nbsp; 11:00–21:00<br>Pt. – niedz. &nbsp; 11:00–22:00</p>
+ <h3>Kontakt</h3><p><a href="mailto:hello@bunzo.example">hello@bunzo.example</a></p></div></div>
+ <figure class="map reveal"><svg viewBox="0 0 620 460" role="img" aria-label="Ilustrowana mapa okolicy Bunzo nad Rio Negro w Brazylii">
+ <rect width="620" height="460" fill="#b8b8aa"/><path d="M0 0H330Q260 100 160 110T0 260M200 460Q390 330 400 240T620 190V460" fill="#7f9183"/>
+ <path d="M-50 442C70 422 134 234 283 290S409 32 665 83" stroke="#586f6b" fill="none" stroke-width="90"/>
+ <path d="M-20 305Q128 170 239 223T365 150M380 480Q410 240 650 210" stroke="#ddd5d0" fill="none" stroke-width="9" stroke-dasharray="14 12"/>
+ <g class="trees"></g><text x="110" y="338" transform="rotate(-32 110 338)" fill="#fff9ee">Rio Negro</text>
+ <g class="marker"><path d="M309 201q-54-49-54-83a54 54 0 1 1 108 0q0 34-54 83Z" fill="#253b36"/><use href="#face" x="274" y="85" width="70" height="62" color="#ddd5d0"/></g><text x="309" y="238" text-anchor="middle" fill="#253b36">Bunzo</text></svg><figcaption>Mapa poglądowa · Amazonia</figcaption></figure>
+</section>
+</main>
+<footer><a href="#home" class="logo"><svg><use href="#face"/></svg>Bunzo</a><p>Projekt do portfolio. Restauracja, lokalizacja, dane kontaktowe i opinie są fikcyjne.</p><button class="motion">Wstrzymaj animacje</button><a href="#home" class="circle" aria-label="Wróć na górę"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="drawer" aria-labelledby="info-title">
+ <button class="circle close" aria-label="Zamknij informacje"><svg><use href="#plus"/></svg></button>
+ <h2 id="info-title">Informacje</h2><nav aria-label="Przejdź do sekcji"></nav><div class="contact"></div><p class="fine">Fikcyjna restauracja · Projekt do portfolio</p><button class="motion">Wstrzymaj animacje</button>
+</dialog>
+<dialog id="detail" aria-labelledby="title"><button class="circle close" aria-label="Zamknij szczegóły"><svg><use href="#plus"/></svg></button><div class="detail-body"></div></dialog>
+<dialog id="lightbox" aria-label="Podgląd zdjęcia"><button class="circle close" aria-label="Zamknij galerię"><svg><use href="#plus"/></svg></button><img alt=""><div class="pager"><button class="circle prev" aria-label="Poprzednie zdjęcie"><svg><use href="#arrow"/></svg></button><span aria-live="polite"></span><button class="circle next" aria-label="Następne zdjęcie"><svg><use href="#arrow"/></svg></button></div></dialog>
+<script src="app.js"></script>
+</body></html>

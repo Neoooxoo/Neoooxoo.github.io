@@ -10,6 +10,16 @@ const projects = [
     },
     tools: ['HTML', 'CSS', 'JavaScript']
   },
+  {
+    name: 'Bunzo',
+    url: 'bunzo/index.html',
+    kind: { pl: 'Strona koncepcyjna', en: 'Concept website' },
+    description: {
+      pl: 'Polskojęzyczna strona fikcyjnej burgerowni nad Rio Negro. Zajrzyj do menu, sprawdź skład burgerów i przewiń stronę, żeby zobaczyć, jak składa się Podwójny Bunzo.',
+      en: 'A Polish-language site for a fictional burger shop on the Rio Negro. Browse the menu, check the ingredients, and scroll to see how the Double Bunzo comes together.'
+    },
+    tools: ['HTML', 'CSS', 'JavaScript']
+  },
 ];
 
 function addProject(project, index) {
