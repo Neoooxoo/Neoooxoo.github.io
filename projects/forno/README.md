@@ -2,11 +2,11 @@
 
 Otwórz index.html w przeglądarce. Nie trzeba instalować zależności ani uruchamiać serwera. Do publikacji zachowaj układ plików z folderem assets.
 
-Karta ośmiu pizz, ich ceny, dodatki i logika koszyka znajdują się w app.js. Godziny otwarcia w stopce index.html odpowiadają terminom w funkcji bag w app.js. Ceny są podane w złotych. Za pizzę pół na pół płaci się cenę droższej połowy plus 2 zł. Rozmiar 36 cm kosztuje dodatkowe 9 zł.
+Karta ośmiu pizz, ich ceny, dodatki i podgląd dwóch połówek znajdują się w app.js. Godziny otwarcia i dane kontaktowe są w stopce index.html. Ceny podano w złotych. Cena pizzy pół na pół to cena droższej połowy plus 2 zł. Rozmiar 36 cm kosztuje dodatkowe 9 zł.
 
 Zdjęcie główne zmienia się automatycznie. Możesz przewijać pizzę strzałkami, gestem lub przyciskami pod zdjęciem. Przycisk pauzy wstrzymuje animacje, a kliknięcie pomidora na komputerze rozsypuje bazylię.
 
-Pizzeria, adres i kontakt są fikcyjne. Koszyk jest zapisywany lokalnie w przeglądarce. Zamówienia są symulowane, bez płatności i wysyłania danych.
+Pizzeria, adres i kontakt są fikcyjne. Kliknij zdjęcie pizzy, żeby sprawdzić skład, ceny obu rozmiarów i listę dodatków. Przycisk „Odwiedź nas” prowadzi do adresu i godzin otwarcia.
 
 ## Zdjęcia i fonty
 

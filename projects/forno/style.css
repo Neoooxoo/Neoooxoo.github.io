@@ -17,7 +17,7 @@ svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-wi
 img{display:block;width:100%;user-select:none;-webkit-user-drag:none}
 .skip{position:fixed;z-index:40;top:-150px;background:white;padding:10px}
 .skip:focus{top:0}
-header,nav,.tools,.pill,.round,.flavor,.filters,.topline,.pizza h3,.line,.row,.step,.footer-grid,.option,.photo-controls{display:flex;align-items:center}
+header,nav,.tools,.pill,.round,.flavor,.filters,.topline,.pizza h3,.row,.footer-grid,.photo-controls{display:flex;align-items:center}
 header{height:clamp(82px,11svh,118px);width:100%;position:fixed;top:0;z-index:20;padding-inline:var(--side);justify-content:space-between;transition:height .3s,background .3s,box-shadow .3s}
 header.small{height:68px;background:var(--paper);box-shadow:0 1px #4e0a061b}
 .brand{font:400 clamp(42px,4.2vw,80px)/1 Script;letter-spacing:-.055em;color:var(--red);rotate:-6deg;transition:transform .35s var(--smooth)}
@@ -33,8 +33,7 @@ nav a:hover:after,nav a.active:after{transform:scaleX(1)}
 .pill:hover{transform:translateY(-3px);background:#a62212}
 .pill svg{transition:transform .28s}
 .pill:hover svg{transform:translateX(4px)}
-#bagBtn{gap:10px;font-size:16px;padding:0 16px 0 20px;min-height:50px}
-#bagBtn span{background:var(--paper);color:var(--red);border-radius:50%;min-width:24px;padding:0 5px;line-height:24px;font-size:14px}
+.visit{gap:10px;font-size:16px;padding:0 16px 0 20px;min-height:50px}
 #openNav{display:none}
 .hero{min-height:705px;height:calc(100svh - 36px);max-height:77vw;position:relative;display:grid;grid-template-columns:45% 55%;align-items:center;overflow:hidden;padding:clamp(80px,11svh,118px) var(--side) 1.6vw}
 .intro{position:relative;z-index:2;padding-left:1.6vw}
@@ -92,7 +91,8 @@ h2{font-size:clamp(70px,8.3vw,180px)}
 .pizza p{font-size:clamp(15px,1.08vw,20px);margin:12px 0 16px}
 .row{margin-top:auto;font-size:18px;font-weight:800;gap:14px}
 .pizza .round{background:var(--red);color:var(--paper);width:44px;height:44px}
-.pizza:hover .round{transform:rotate(90deg)}
+.pizza .round{rotate:-35deg}
+.pizza:hover .round{transform:rotate(35deg)}
 .duo{background:var(--butter);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;padding-block:5vw}
 .duo h2{margin:8px 0 18px;font-size:clamp(60px,7vw,154px)}
 .duo p{max-width:400px}
@@ -109,10 +109,8 @@ h2{font-size:clamp(70px,8.3vw,180px)}
 .duo-plate .left{left:-3%}
 .duo-plate .left svg{rotate:180deg}
 .duo-plate .right{right:-3%}
-.line .half{width:23%}
-.line .half img{width:100%}
-.inside form .half{width:min(225px,28vh);margin:0 auto 22px}
-.config .pair-title{font-size:35px;line-height:1.05}
+.recipe .half{width:min(225px,28vh);margin:0 auto 22px}
+.recipe .pair-title{font-size:35px;line-height:1.05}
 @media(max-width:850px){.duo{gap:4vw}.duo-plate .half{width:70%}.duo h2{font-size:7vw}.pair{gap:7px}.pair select{font-size:14px}}
 @media(max-width:680px){
 .duo{display:flex;flex-direction:column;gap:30px;padding-block:45px}
@@ -150,34 +148,26 @@ body:has(dialog[open]){overflow:hidden}
 .inside{padding:36px}
 .inside h2{font-size:clamp(39px,4vw,60px);margin-bottom:20px;max-width:90%}
 .inside p{font-size:16px;margin:14px 0}
-.inside .pill{width:100%;justify-content:space-between;margin-top:22px}
-.inside>img,.inside form>img{width:min(225px,28vh);margin:0 auto 22px;filter:drop-shadow(0 9px 5px #70301136)}
-.option{gap:10px;border-bottom:1px solid #30211a44;padding:11px 0;font-weight:700;cursor:pointer}
-.option span{margin-left:auto}
-input[type=radio],input[type=checkbox]{accent-color:var(--red);width:19px;height:19px}
-fieldset{border:0;padding:0;margin:20px 0}
-legend{font-weight:800}
-.line{padding:20px 0;border-bottom:1px solid #30211a44;gap:15px}
-.line img{width:23%}
-.line>div{flex:1}
-.line small{display:block;margin:4px 0 10px}
-.step{justify-content:space-between;gap:10px;font-weight:800}
-.step button{width:40px;height:40px;display:grid;place-items:center;background:#f3e5cb;border-radius:50%}
-.step svg{width:18px}
-.step b{margin-left:auto}
-.cart{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0}
-.cart[open]{animation:slide .4s var(--smooth)}
+.recipe .inside>img{width:min(235px,30vh);margin:0 auto 22px;filter:drop-shadow(0 9px 5px #70301136)}
+.recipe dl,.recipe dd{margin:0}
+.recipe dl>div{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.recipe dd{font-weight:800}
+.recipe .diameters{display:flex;gap:12px;margin:20px 0 15px}
+.recipe .diameters>div{flex:1;flex-direction:column;border-radius:14px;background:#f9e9cc;font-weight:650;font-size:15px;padding:12px}
+.recipe .diameters dd{font:400 27px Display;color:var(--red)}
+.recipe summary{cursor:pointer;list-style:none;padding:14px 0;border-top:1px solid #30211a44;font-weight:750}
+.recipe summary::-webkit-details-marker{display:none}
+.recipe summary:after{content:'+';float:right}
+.recipe details[open] summary:after{content:'−'}
+.recipe summary:focus-visible{outline:3px dashed #1f6c55;outline-offset:3px}
+.navigation{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0}
+.navigation[open]{animation:slide .4s var(--smooth)}
 @keyframes slide{from{transform:translateX(100%)}}
-.cart .row{margin-top:24px}
-.inside .fine{font-size:14px}
-.cart select{display:block;width:100%;margin-top:8px;font:inherit;padding:12px;color:inherit;background:var(--paper);border:1px solid;border-radius:10px}
 .inside nav{position:static;translate:0;display:grid;font-size:32px;gap:2px;color:var(--red)}
 dialog.viewer{width:min(93vw,77vh);background:none;overflow:visible}
 .viewer .inside{padding:0}
 .viewer .inside>img{width:100%;border-radius:16px;margin:0}
 .viewer .photo-controls{justify-content:space-between;color:var(--paper);gap:10px;margin-top:12px}
-#toast{position:fixed;bottom:30px;left:50%;translate:-50% 0;color:var(--paper);background:var(--ink);padding:15px 24px;border-radius:40px;z-index:30;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s}
-#toast.on{opacity:1}
 @media(max-width:1100px){
 .hero{max-height:91vw;min-height:620px}
 .intro p{max-width:22em}
@@ -201,9 +191,8 @@ h1{font-size:15.5vw}
 @media(max-width:680px){
 header,header.small{height:66px}
 .brand{font-size:39px}
-#bagBtn{font-size:14px;padding:0 12px;min-height:42px;gap:7px}
-#bagBtn svg{width:18px}
-#bagBtn span{min-width:21px;line-height:21px}
+.visit{font-size:14px;padding:0 12px;min-height:42px;gap:7px}
+.visit svg{width:18px}
 .hero{display:flex;flex-direction:column;max-height:none;min-height:calc(100svh - 24px);justify-content:center;gap:24px;padding:90px var(--side) 28px}
 .intro{text-align:center;padding:0}
 h1{font-size:min(19.2vw,106px);rotate:1deg;word-spacing:.04em;line-height:1;white-space:nowrap}
@@ -244,14 +233,13 @@ h1 br{display:none}
 .up{grid-area:1/2}
 .footer-grid h3{font-size:28px}
 .inside{padding:32px 19px}
-.inside form>img{width:48%}
+.recipe .inside>img{width:48%}
 }
-#toast{max-width:92vw;white-space:normal;text-align:center;width:max-content}
 @media(min-width:851px) and (max-width:1100px){
 .flying img:nth-child(1){top:14%;left:46%}
 .intro p{max-width:20em}
 }
-@media(max-width:375px){.hero{padding-top:76px;gap:15px}.intro p{font-size:14px}.intro{width:100%}.tag{width:28%}.filters button{font-size:13px;padding:0 9px}.filters{gap:4px}.line{gap:8px}.step{gap:6px}}
+@media(max-width:375px){.hero{padding-top:76px;gap:15px}.intro p{font-size:14px}.intro{width:100%}.tag{width:28%}.filters button{font-size:13px;padding:0 9px}.filters{gap:4px}}
 @media(max-height:500px) and (orientation:landscape){
 dialog.viewer{width:min(90vw,69dvh)}
 .viewer .photo-controls{font-size:14px;line-height:1.2;text-align:center;margin-top:8px}

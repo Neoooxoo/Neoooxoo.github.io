@@ -2,11 +2,11 @@
 
 Rozpakuj archiwum i otwórz index.html w przeglądarce. Nie trzeba instalować zależności ani uruchamiać serwera. Do publikacji zachowaj układ plików z folderem assets.
 
-Katalog produktów, ceny w złotych, kolekcje, opis dostawy i logika torby znajdują się w app.js. Produkty mają stałe numery od 0 do 11, po cztery w każdej kolekcji. Numery odpowiadają nazwom zdjęć p0.webp do p11.webp. Tablica ids określa domyślną kolejność wyświetlania. W index.html znajdziesz dane pracowni i teksty sekcji. Plik style.css zawiera style i animacje.
+Katalog produktów, ceny w złotych, kolekcje i obsługa ulubionych znajdują się w app.js. Produkty mają stałe numery od 0 do 11, po cztery w każdej kolekcji. Numery odpowiadają nazwom zdjęć p0.webp do p11.webp. Tablica ids określa domyślną kolejność wyświetlania. W index.html znajdziesz dane pracowni i teksty sekcji. Plik style.css zawiera style i animacje.
 
 Na pierwszym ekranie możesz zmieniać kolekcje gestem, strzałkami na klawiaturze lub przyciskami. Znak plus otwiera kartę produktu ze zdjęcia. Kliknij zdjęcie w karcie, żeby powiększyć detal. Animacje można zatrzymać przyciskiem pauzy lub w ustawieniach systemowych.
 
-Butik, produkty i kontakt są fikcyjne. Torba i ulubione są zapisywane lokalnie, jeśli pozwala na to przeglądarka. Dedykacja jest dostępna do odświeżenia strony lub zakończenia próbnego zamówienia. Strona nie wysyła danych i nie pobiera płatności.
+Pracownia, produkty i kontakt są fikcyjne. Katalog służy wyłącznie do oglądania biżuterii. Ulubione są zapisywane lokalnie, jeśli pozwala na to przeglądarka.
 
 ## Zdjęcia i fonty
 

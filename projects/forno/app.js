@@ -15,15 +15,8 @@ const pizzas=[
 const gallery=[['house','Forno! na Kazimierzu'],['dough','Ręcznie rozciągane ciasto'],['oven','Przy piecu'],['slice','Pierwszy kawałek']];
 const dips=[['Oliwa z chili',4],['Sos czosnkowy',5],['Pesto bazyliowe',6]];
 const media=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=media.matches,active=0,cycle,feedback,cart=[],photo=0;
+let paused=media.matches,active=0,cycle,photo=0;
 const modal=$('#modal'),inside=$('.inside'),hero=$('.hero'),pie=$('#pie'),wheel=$('.wheel');
-try{
- const saved=JSON.parse(localStorage.getItem('forno-bag-v1'));
- if(Array.isArray(saved))cart=saved.filter(c=>c&&Number.isInteger(c.i)&&pizzas[c.i]&&
- (c.j===null||Number.isInteger(c.j)&&pizzas[c.j]&&c.j!==c.i)&&[30,36].includes(c.size)&&
- Number.isSafeInteger(c.qty)&&c.qty>0&&Array.isArray(c.extra)&&c.extra.every(i=>Number.isInteger(i)&&dips[i]))
- .map(({i,j,size,qty,extra})=>({id:[i,j,size,...extra].join('-'),i,j,size,qty,extra,unit:product(i,j).price+(size===36?9:0)+extra.reduce((sum,k)=>sum+dips[k][1],0)}));
-}catch{}
 function animate(node,frames,ms=550,delay=0){
  if(!paused)return node.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.16,.76,.22,1)',fill:'backwards'});
 }
@@ -40,7 +33,7 @@ modal.addEventListener('click',e=>{
 });
 modal.addEventListener('close',schedule);
 $('#openNav').onclick=()=>{
- open('cart','<h2 id="modalName">Forno!</h2><nav>'+ $('header nav').innerHTML+'</nav>');
+ open('navigation','<h2 id="modalName">Forno!</h2><nav>'+ $('header nav').innerHTML+'</nav>');
  all('.inside nav a').forEach(el=>el.onclick=()=>modal.close());
 };
 const outline=Array.from({length:360},(_,i)=>{
@@ -61,7 +54,7 @@ function change(direction){
  const [name,price,,image]=pizzas[active];
  $('#name').textContent=name;
  $('#name').classList.toggle('long',name.length>12);
- $('#choose').setAttribute('aria-label','Wybierz pizzę '+name);
+ $('#choose').setAttribute('aria-label','Zobacz skład pizzy '+name);
  $('.tag strong').textContent=cost(price);
  pie.alt=name;pie.src=img(image);
  animate(pie,[{opacity:.3,transform:'rotate('+direction*75+'deg) scale(.64)'},{opacity:1,transform:'rotate(0) scale(1)'}],740);
@@ -138,18 +131,12 @@ function filter(index){
  pizzas.forEach(([name,price,copy,asset,tags],i)=>{
   if(index&&!tags.includes(index))return;
   const btn=document.createElement('button');btn.className='pizza';
-  btn.innerHTML='<img src="'+img(asset)+'" alt=""><h3>'+name+'</h3><p>'+copy+'</p><div class="row">od '+cost(price)+'<span class="round">'+icon('plus')+'</span></div>';
-  btn.onclick=()=>configure(i);btn.setAttribute('aria-haspopup','dialog');grid.append(btn);
+  btn.innerHTML='<img src="'+img(asset)+'" alt=""><h3>'+name+'</h3><p>'+copy+'</p><div class="row">od '+cost(price)+'<span class="round">'+icon('arrow')+'</span></div>';
+  btn.onclick=()=>showPizza(i);btn.setAttribute('aria-haspopup','dialog');grid.append(btn);
   animate(btn,[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],530,grid.children.length*42);
  });
 }
 all('.filters button').forEach((el,i)=>el.onclick=()=>filter(i));
-function sync(){
- const num=cart.reduce((sum,c)=>sum+c.qty,0);
- $('#bagBtn span').textContent=num;
- $('#bagBtn').setAttribute('aria-label','Koszyk, liczba pizz: '+num);
- try{localStorage.setItem('forno-bag-v1',JSON.stringify(cart))}catch{}
-}
 const combine=[3,5],menus=all('.pair select'),parts=all('.duo-plate img');
 function product(i,j=null){
  const [name,price,copy,asset]=pizzas[i];
@@ -179,68 +166,17 @@ menus.forEach((select,k)=>{
  };
 });
 pair();
-$('#custom').onclick=()=>configure(...combine);
-function configure(i,j=null){
+$('#custom').onclick=()=>showPizza(...combine);
+function showPizza(i,j=null){
  const {name,price,copy,picture}=product(i,j);
- open('config','<form>'+picture+'<h2 class="'+(j==null?'':'pair-title')+'" id="modalName">'+name+'</h2><p>'+copy+'</p><fieldset><legend>Średnica</legend>'+
- [30,36].map((d,j)=>'<label class="option"><input type="radio" name="size" value="'+d+'" '+(j?'':'checked')+'>'+d+' cm<span>'+cost(price+j*9)+'</span></label>').join('')+
- '</fieldset><fieldset><legend>Dodatki do brzegów</legend>'+dips.map(([label,fee],k)=>'<label class="option"><input type="checkbox" name="dip" value="'+k+'">'+label+'<span>+ '+cost(fee)+'</span></label>').join('')+
- '</fieldset><button class="pill" type="submit">Dodaj do koszyka <b></b></button></form>');
- const form=$('.inside form');
- function selection(){
- const data=new FormData(form),size=Number(data.get('size')),extra=data.getAll('dip').map(Number);
- const unit=price+(size===36?9:0)+extra.reduce((s,j)=>s+dips[j][1],0);
- return {id:[i,j,size,...extra].join('-'),i,j,size,extra,unit,qty:1};
- }
- form.onchange=()=>form.querySelector('button[type=submit] b').textContent=cost(selection().unit);
- form.onchange();
- form.onsubmit=e=>{
- e.preventDefault();
- const item=selection(),prev=cart.find(c=>c.id===item.id);
- if(prev)prev.qty++;else cart.push(item);
- sync();modal.close();
- animate($('#bagBtn'),[{scale:1},{scale:1.13,offset:.4},{scale:1}]);
- clearTimeout(feedback);$('#toast').textContent='W koszyku: '+name+' · '+cost(item.unit);$('#toast').classList.add('on');
- feedback=setTimeout(()=>$('#toast').classList.remove('on'),2500);
- };
+ const line=(label,fee)=>'<div><dt>'+label+'</dt><dd>'+cost(fee)+'</dd></div>';
+ open('recipe',picture+'<h2 class="'+(j===null?'':'pair-title')+'" id="modalName">'+name+'</h2><p>'+copy+'</p>'+
+ '<dl class="diameters">'+line('30 cm',price)+line('36 cm',price+9)+'</dl>'+
+ '<details><summary>Dodatki do brzegów</summary><dl>'+dips.map(d=>line(...d)).join('')+'</dl></details>');
 }
-['#choose','#name','.tag'].forEach(sel=>$(sel).onclick=()=>configure(active));
-function bag(focus){
- const total=cart.reduce((s,item)=>s+item.qty*item.unit,0);
- const oldTop=modal.open?modal.scrollTop:0;
- const pickup=$('.cart select')?.value;
- const stampParts=Object.fromEntries(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hourCycle:'h23',weekday:'short',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()).map(part=>[part.type,part.value]));
- const now=new Date(+stampParts.year,stampParts.month-1,+stampParts.day,+stampParts.hour,+stampParts.minute),hour=now.getHours(), slots=[];
- for(let day=0;day<3;day++){
- const stamp=new Date(now);stamp.setDate(now.getDate()+day);
- const end=[21,22,22,22,22,23,23][stamp.getDay()];
- for(let m=12*60+30;m<end*60;m+=30){
- if(!day && m<hour*60+now.getMinutes()+30)continue;
- slots.push(['Dzisiaj','Jutro','Pojutrze'][day]+', '+Math.floor(m/60)+':'+(m%60?'30':'00'));
- }
- }
- const lines=cart.map(({i,j,qty,size,unit,extra},k)=>{
- const {name,picture}=product(i,j);
- return '<div class="line">'+picture+'<div><strong>'+name+'</strong><small>'+[size+' cm',...extra.map(d=>dips[d][0])].join(' · ')+'</small><div class="step"><button data-k="'+k+'" aria-label="Odejmij: '+name+'">'+icon('minus')+'</button>'+qty+'<button data-k="'+k+'" data-add="1" aria-label="Dodaj: '+name+'">'+icon('plus')+'</button><b>'+cost(unit*qty)+'</b></div></div></div>';
- }).join('');
- open('cart','<h2 id="modalName">Twój koszyk</h2>'+(lines?lines+'<div class="row">Razem <b>'+cost(total)+'</b></div><p>Odbiór osobisty na Kazimierzu, ul. Pomidorowa 8.</p><label>Termin odbioru (czas w Krakowie)<select>'+slots.map(t=>'<option'+(t===pickup?' selected':'')+'>'+t+'</option>').join('')+'</select></label><button class="pill" id="confirm">Zamów w wersji demo '+icon('arrow')+'</button><p class="fine">Symulacja bez płatności. Zamówienie nie zostanie wysłane do restauracji.</p>':'<p>Koszyk jest pusty. Wybierz pizzę z karty i dodaj do niej ulubiony sos.</p><a class="pill" href="#menu">Zobacz menu '+icon('arrow')+'</a>'));
- if(!lines){$('.inside a').onclick=()=>modal.close();return}
- modal.scrollTop=oldTop;
- const buttons=all('.step button');
- buttons.forEach((b,k)=>b.onclick=()=>{
- const item=cart[Number(b.dataset.k)];
- item.qty+=b.dataset.add?1:-1;
- cart=cart.filter(v=>v.qty>0);sync();bag(k);
- });
- if(focus!=null)buttons[Math.min(focus,buttons.length-1)].focus({preventScroll:true});
- $('#confirm').onclick=()=>{
- const when=$('.cart select').value;
- cart=[];sync();
- open('cart','<h2 id="modalName">Grazie!</h2><p>To było zamówienie próbne. Nie pobraliśmy płatności ani nie wysłaliśmy zamówienia.</p><p><b>'+when+' · '+cost(total)+'</b></p><button class="pill">Wróć do strony '+icon('arrow')+'</button>');
- $('.inside button').onclick=()=>modal.close();$('.inside button').focus();
- };
-}
-$('#bagBtn').onclick=()=>bag();
+['#choose','#name','.tag'].forEach(sel=>{
+ const button=$(sel);button.setAttribute('aria-haspopup','dialog');button.onclick=()=>showPizza(active);
+});
 function viewPhoto(i){
  photo=(i+gallery.length)%gallery.length;
  const [asset,label]=gallery[photo],focused=document.activeElement?.classList.contains('prev')?'.prev':'.next';
@@ -262,5 +198,5 @@ const enter=new IntersectionObserver(events=>events.forEach(e=>{
 all('.topline,.pizzas,.duo>div,.photos,.story>div,.footer-grid').forEach(el=>enter.observe(el));
 const current=new IntersectionObserver(events=>events.forEach(e=>$('header nav a[href="#'+e.target.id+'"]')?.classList.toggle('active',e.isIntersecting)),{rootMargin:'-20% 0px -25%'});
 all('.block').forEach(el=>current.observe(el));
-filter(0);sync();setMotion(paused);
+filter(0);setMotion(paused);
 

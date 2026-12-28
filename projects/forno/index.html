@@ -12,10 +12,8 @@
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-<symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 1 1 8 0v3"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
-<symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
@@ -29,8 +27,8 @@
 <path d="M1 22l6 4M7 10l8 9M91 11l6-6M100 18l11-6"/></g></symbol>
 </defs></svg>
 <a class="skip" href="#menu">Przejdź do menu</a>
-<header><a class="brand" href="#start">Forno!</a><nav aria-label="Nawigacja"><a href="#menu">Menu</a><a href="#historia">O nas</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></nav>
-<div class="tools"><button id="bagBtn" class="pill" aria-haspopup="dialog"><svg><use href="#bag"/></svg>Koszyk <span>0</span></button><button id="openNav" aria-label="Nawigacja"><svg><use href="#bars"/></svg></button></div></header>
+<header><a class="brand" href="#start">Forno!</a><nav aria-label="Nawigacja"><a href="#menu">Menu</a><a href="#pol-na-pol">Pół na pół</a><a href="#historia">O nas</a><a href="#galeria">Galeria</a></nav>
+<div class="tools"><a class="pill visit" href="#kontakt"><svg aria-hidden="true"><use href="#pin"/></svg>Odwiedź nas</a><button id="openNav" aria-label="Nawigacja"><svg><use href="#bars"/></svg></button></div></header>
 <main>
 <section class="hero" id="start">
 <div class="intro">
@@ -40,8 +38,8 @@
 </div>
 <div class="wheel" role="region" aria-label="Osiem pizz z naszej karty">
 <div class="show">
-<button id="choose" aria-label="Wybierz pizzę Diavola"><img id="pie" alt="Diavola" src="assets/diavola.webp" fetchpriority="high"></button>
-<button class="tag" aria-label="Dodaj pizzę z wybranymi dodatkami"><svg viewBox="0 0 140 140"><path id="badge"/></svg><span>od <strong>39 zł</strong></span></button>
+<button id="choose" aria-label="Zobacz skład pizzy Diavola"><img id="pie" alt="Diavola" src="assets/diavola.webp" fetchpriority="high"></button>
+<button class="tag" aria-haspopup="dialog"><svg viewBox="0 0 140 140"><path id="badge"/></svg><span>od <strong>39 zł</strong></span></button>
 </div>
 <div class="flavor"><button class="round prev" aria-label="Poprzednia pizza"><svg><use href="#arrow"/></svg></button>
 <button id="name">Diavola</button>
@@ -57,9 +55,9 @@
 <section class="duo block" id="pol-na-pol">
 <div class="duo-plate"><div class="half"><img src="assets/parma.webp" alt=""><img src="assets/quattro.webp" alt=""></div>
 <button class="round left" aria-label="Zmień lewą połówkę"><svg><use href="#arrow"/></svg></button><button class="round right" aria-label="Zmień prawą połówkę"><svg><use href="#arrow"/></svg></button></div>
-<div class="mix"><span class="script">A może dwie?</span><h2>Pół na pół</h2><p>Wybierz dwa smaki. Za całość zapłacisz cenę droższej pizzy plus 2 zł.</p>
+<div class="mix"><span class="script">A może dwie?</span><h2>Pół na pół</h2><p>Wybierz dwa smaki. Cena to koszt droższej pizzy plus 2 zł.</p>
 <div class="pair"><label>Lewa połowa<select id="left"></select></label><label>Prawa połowa<select id="right"></select></label></div>
-<button class="pill" id="custom">Wybierz rozmiar <b aria-live="polite"></b></button></div>
+<button class="pill" id="custom">Zobacz skład <b aria-live="polite"></b></button></div>
 </section>
 <section id="historia" class="story block">
 <div class="oven"><img loading="lazy" src="assets/oven.webp" alt="Pizza na łopacie przy ogniu w piecu"></div>
@@ -73,8 +71,7 @@
 <footer id="kontakt" class="block"><div class="footer-grid"><a class="brand" href="#start">Forno!</a><div><h3>Tu jesteśmy</h3>Kraków, Kazimierz<br>ul. Pomidorowa 8<br><a href="mailto:ciao@forno.example">ciao@forno.example</a></div>
 <div><h3>Godziny otwarcia</h3>Pon. – czw. &nbsp; 12:00–22:00<br>Pt. – sob. &nbsp; 12:00–23:00<br>Niedz. &nbsp; 12:00–21:00</div>
 <a href="#start" class="round up" aria-label="Wróć na górę"><svg><use href="#arrow"/></svg></a></div>
-<p class="demo">Projekt do portfolio. Pizzeria, adres i zamówienia są fikcyjne.</p></footer>
+<p class="demo">Projekt do portfolio. Pizzeria i adres są fikcyjne.</p></footer>
 <dialog id="modal" aria-labelledby="modalName"><button class="round close" aria-label="Zamknij"><svg><use href="#close"/></svg></button><div class="inside"></div></dialog>
-<div id="toast" role="status"></div>
 <script src="app.js"></script>
 </body></html>

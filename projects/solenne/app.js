@@ -24,12 +24,11 @@ const catalog=[
  ['Pierścionek Terra',2,1590,'Złoto 585 · Polerowane','Dwa falujące pasma łączą się w jeden pierścionek. Wypolerowane krawędzie odbijają światło przy każdym ruchu dłoni.','Szerokość od 3 do 7 mm. Wykończenie na wysoki połysk.']
 ].map(([name,type,value,material,copy,spec],id)=>({name,type,value,material,copy,spec,id,family:Math.floor(id/4)}));
 const hero=$('.hero'),panel=$('#panel'),content=$('.content'),media=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=media.matches,active=0,timer,frame=0,group=0,family=-1,limit=8,trail=[],gift=false,note='',delivery=0;
+let paused=media.matches,active=0,timer,frame=0,group=0,family=-1,limit=8,trail=[];
 function load(key){
  try{const a=JSON.parse(localStorage.getItem('solenne-'+key));return Array.isArray(a)?a:[]}catch{return []}
 }
 let likes=load('likes').filter(i=>Number.isInteger(i)&&catalog[i]);
-let bag=load('bag').filter(c=>c&&Number.isInteger(c.id)&&catalog[c.id]&&Number.isInteger(c.qty)&&c.qty>0&&Number.isInteger(c.size));
 const animate=(el,frames,duration=700,delay=0)=>!paused&&el.animate(frames,{duration,delay,easing:'cubic-bezier(.16,.76,.19,1)',fill:'backwards'});
 const reveal=(el,delay=0)=>animate(el,[{opacity:0,translate:'0 30px'},{opacity:1,translate:'none'}],780,delay);
 function schedule(){
@@ -116,10 +115,7 @@ function likeButton(id){
  return '<button class="love icon" data-like="'+id+'" aria-pressed="'+likes.includes(id)+'" aria-label="Ulubione · '+catalog[id].name+'">'+icon('heart')+'</button>';
 }
 function update(){
- try{localStorage.setItem('solenne-bag',JSON.stringify(bag));localStorage.setItem('solenne-likes',JSON.stringify(likes))}catch{}
- const count=bag.reduce((sum,c)=>sum+c.qty,0);
- $('#bagBtn span').textContent=count;
- $('#bagBtn').setAttribute('aria-label','Torba, liczba produktów: '+count);
+ try{localStorage.setItem('solenne-likes',JSON.stringify(likes))}catch{}
  $('#likesBtn i').hidden=!likes.length;
  $('#likesBtn').setAttribute('aria-label','Ulubione: '+likes.length);
  all('[data-like]').forEach(el=>el.setAttribute('aria-pressed',likes.includes(+el.dataset.like)));
@@ -129,7 +125,7 @@ function render(){
  const by=+$('#sort').value;
  if(by)list.sort((a,b)=>(a.value-b.value)*(by===1?1:-1));
  $('#family').value=family;
- $('#sklep h2').textContent=family===-1?'Biżuteria':families[family];
+ $('#katalog h2').textContent=family===-1?'Biżuteria':families[family];
  $('#clear').hidden=family===-1&&!group&&!by;
  all('.tabs button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===group));
  $('.grid').innerHTML=list.slice(0,limit).map(({name,id,value,material})=>'<article class="product"><button class="card-btn" data-p="'+id+'" aria-haspopup="dialog"><span class="card-photo"><img loading="lazy" src="'+img('p'+id)+'" alt=""></span><span class="name">'+name+'</span><span class="meta">'+material+'</span><span class="price">'+price(value)+'</span></button>'+likeButton(id)+'</article>').join('');
@@ -152,9 +148,9 @@ $('#more').onclick=()=>{
 $('#discover').onclick=()=>selectFamily(active);
 all('[data-family]').forEach(el=>el.onclick=()=>selectFamily(+el.dataset.family));
 all('[data-all]').forEach(el=>el.onclick=()=>selectFamily(-1));
-function show(kind,body,save=true){
+function show(kind,body){
  if(!panel.open)trail=[];
- else if(save){
+ else{
  const nodes=document.createDocumentFragment(),top=panel.scrollTop,previous=panel.className,focused=document.activeElement;
  nodes.append(...content.childNodes);
  trail.push({nodes,top,previous,focused});
@@ -187,7 +183,7 @@ function mini(id){
  const p=catalog[id];
  return '<div class="mini"><button data-p="'+id+'"><img alt="" src="'+img('p'+id)+'"><span><span class="name">'+p.name+'</span><span class="price">'+price(p.value)+'</span></span></button><button class="icon" data-remove="'+id+'" aria-label="Usuń z ulubionych · '+p.name+'">'+icon('close')+'</button></div>';
 }
-const emptyLink='<a class="outline" href="#sklep" data-shop>Przejdź do sklepu '+icon('arrow')+'</a>';
+const emptyLink='<a class="outline" href="#katalog" data-browse>Przejdź do katalogu '+icon('arrow')+'</a>';
 function populateSaved(){
  $('.saved-list').innerHTML=likes.length?likes.map(mini).join(''):'<p>Tu pojawią się Twoje ulubione produkty. Wybierz serce przy zdjęciu, żeby zapisać biżuterię na później.</p>'+emptyLink;
 }
@@ -211,15 +207,12 @@ $('#searchBtn').onclick=()=>{
  input.oninput();input.focus();
 };
 const guideText='<p>Zmierz wewnętrzną średnicę pierścionka, który dobrze leży na wybranym palcu. W tabeli znajdź najbliższą wartość.</p><table><thead><tr><th>Rozmiar PL</th><th>Średnica</th><th>Obwód</th></tr></thead><tbody>'+[10,12,14,16,18,20].map(n=>'<tr><td>'+n+'</td><td>'+((n+40)/Math.PI).toFixed(1).replace('.',',')+' mm</td><td>'+(n+40)+' mm</td></tr>').join('')+'</tbody></table>';
-const infoText='Pakujemy biżuterię w bordowe pudełko. W torbie możesz dodać bezpłatną dedykację. Wysyłka kurierem na terenie Polski kosztuje 19 zł. Odbiór w pracowni jest bezpłatny.';
 $('[data-guide]').onclick=()=>show('guide','<h2 id="heading">Rozmiar pierścionka</h2>'+guideText);
-$('[data-info]').onclick=()=>show('guide','<h2 id="heading">Dostawa i pakowanie</h2><img src="'+img('gift')+'" alt="Opakowanie prezentowe"><p>'+infoText+'</p><small>Projekt demonstracyjny. Wysyłka i odbiór są symulowane.</small>');
 function product(id){
  const p=catalog[id],f=p.family;
  const shots=['p'+id,...(id%4===0?[slides[f][2]]:[]),slides[f][3]];
- let selected=p.type===2?null:0;
- const sizes=p.type===2?'<div class="flex">Rozmiar PL<button id="guideBtn" class="text-btn">Jak zmierzyć?</button></div><div class="sizes" role="group" aria-label="Rozmiar pierścionka">'+[10,12,14,16,18,20].map(n=>'<button aria-pressed="false">'+n+'</button>').join('')+'</div><small role="alert" hidden>Wybierz rozmiar, aby dodać pierścionek do torby.</small>':'';
- show('detail','<div class="visual"><button class="zoom" aria-label="Powiększ zdjęcie"><img src="'+img(shots[0])+'" alt="'+p.name+'"><span class="zoom-label">'+icon('plus')+'</span></button><div class="thumbs">'+shots.map((asset,k)=>'<button aria-label="Zdjęcie '+(k+1)+'" aria-pressed="'+(k===0)+'"><img alt="" src="'+img(asset)+'" style="object-position:77% center"></button>').join('')+'</div></div><div class="product-info"><p class="overline">Kolekcja '+families[f]+'</p><h2 id="heading">'+p.name+'</h2><span class="meta">'+p.material+'</span><span class="price">'+price(p.value)+'</span><p>'+p.copy+'</p>'+sizes+'<div class="buy"><button class="solid" id="addBtn">Dodaj do torby '+icon('bag')+'</button>'+likeButton(id)+'</div><details><summary>Wymiary i wykonanie</summary><p>'+p.spec+'</p></details><details><summary>Dostawa i pakowanie</summary><p>'+infoText+'</p></details></div>');
+ const guide=p.type===2?'<button id="guideBtn" class="text-btn">Jak sprawdzić rozmiar pierścionka?</button>':'';
+ show('detail','<div class="visual"><button class="zoom" aria-label="Powiększ zdjęcie"><img src="'+img(shots[0])+'" alt="'+p.name+'"><span class="zoom-label">'+icon('plus')+'</span></button><div class="thumbs">'+shots.map((asset,k)=>'<button aria-label="Zdjęcie '+(k+1)+'" aria-pressed="'+(k===0)+'"><img alt="" src="'+img(asset)+'" style="object-position:77% center"></button>').join('')+'</div></div><div class="product-info"><p class="overline">Kolekcja '+families[f]+'</p><h2 id="heading">'+p.name+'</h2><span class="meta">'+p.material+'</span><span class="price">'+price(p.value)+'</span><p>'+p.copy+'</p>'+guide+'<div class="related"><a href="#katalog" class="outline" data-collection="'+f+'">Zobacz kolekcję '+families[f]+' '+icon('arrow')+'</a>'+likeButton(id)+'</div><details><summary>Wymiary i wykonanie</summary><p>'+p.spec+'</p></details></div>');
  const zoom=$('.zoom'),image=$('.zoom img');
  function magnify(on){
   zoom.classList.toggle('large',on);$('.zoom-label').innerHTML=icon(on?'minus':'plus');
@@ -237,25 +230,14 @@ function product(id){
   thumbs.forEach((a,k)=>a.setAttribute('aria-pressed',i===k));
   animate(image,[{opacity:.3},{opacity:1}]);
  });
- if(p.type===2){
- $('#guideBtn').onclick=()=>show('guide','<h2 id="heading">Rozmiar pierścionka</h2>'+guideText);
- const buttons=all('.sizes button');
- buttons.forEach(b=>b.onclick=()=>{
-  selected=Number(b.textContent);buttons.forEach(t=>t.setAttribute('aria-pressed',b===t));$('.product-info small').hidden=true;
- });
- }
- $('#addBtn').onclick=()=>{
-  if(selected===null){$('.product-info small').hidden=false;$('.sizes button').focus();return}
-  const current=bag.find(c=>c.id===id&&c.size===selected);
-  if(current)current.qty++;else bag.push({id,size:selected,qty:1});
-  update();trail=[];basket(false);
- };
+ if(p.type===2)$('#guideBtn').onclick=$('[data-guide]').onclick;
+ $('[data-collection]').onclick=()=>{selectFamily(f);panel.close()};
 }
 $('#spot').onclick=$('#featured').onclick=()=>product(active*4);
 document.addEventListener('click',e=>{
- const item=e.target.closest('[data-p]'),like=e.target.closest('[data-like],[data-remove]'),shop=e.target.closest('[data-shop]');
+ const item=e.target.closest('[data-p]'),like=e.target.closest('[data-like],[data-remove]'),browse=e.target.closest('[data-browse]');
  if(item)product(+item.dataset.p);
- if(shop){selectFamily(-1);panel.close()}
+ if(browse){selectFamily(-1);panel.close()}
  if(!like)return;
  const id=+(like.dataset.like??like.dataset.remove),exists=likes.includes(id);
  likes=exists?likes.filter(n=>n!==id):[...likes,id];update();
@@ -263,45 +245,6 @@ document.addEventListener('click',e=>{
  if(panel.classList.contains('saved')&&panel.open){populateSaved();$('.saved-list button,.saved-list a')?.focus()}
  else animate(like,[{scale:1},{scale:1.28,offset:.36},{scale:1}],450);
 });
-function subtotal(){return bag.reduce((sum,c)=>sum+catalog[c.id].value*c.qty,0)}
-function basket(save=true,focus=null){
- const oldTop=focus==null?0:panel.scrollTop;
- if(!bag.length){gift=false;note='';delivery=0;show('basket','<h2 id="heading">Twoja torba</h2><p>Torba jest pusta.</p>'+emptyLink,save);return}
- const lines=bag.map(({id,size,qty},i)=>{
- const p=catalog[id];
- return '<div class="mini"><img src="'+img('p'+id)+'" alt=""><div class="item-info"><span class="name">'+p.name+'</span><span class="meta">'+(size?'Rozmiar '+size+' · ':'')+price(p.value)+'</span><div class="step"><button aria-label="Odejmij · '+p.name+'" data-i="'+i+'">'+icon('minus')+'</button>'+qty+'<button aria-label="Dodaj · '+p.name+'" data-i="'+i+'" data-plus="1">'+icon('plus')+'</button><span>'+price(qty*p.value)+'</span></div></div></div>';
- }).join('');
- show('basket','<h2 id="heading">Twoja torba</h2>'+lines+'<label class="check"><input id="gift" type="checkbox">Na prezent · bezpłatnie</label><div id="giftCard" hidden><label>Dedykacja (opcjonalnie)<textarea rows="3" maxlength="140" placeholder="Wpisz maksymalnie 140 znaków"></textarea></label><div class="note"></div></div><div class="flex total">Produkty <b>'+price(subtotal())+'</b></div><button class="solid" id="summary">Przejdź do podsumowania '+icon('arrow')+'</button><small>Wersja demonstracyjna. Zamówienia nie są wysyłane.</small>',save);
- const input=$('#gift'),card=$('#giftCard'),message=$('#giftCard textarea'),sample=$('#giftCard .note');
- input.checked=gift;card.hidden=!gift;message.value=note;
- message.oninput=()=>{note=message.value;sample.textContent=note.trim()||'Tu pojawi się Twoja dedykacja.'};
- message.oninput();
- input.onchange=()=>{gift=input.checked;card.hidden=!gift;if(gift)message.focus()};
- const btns=all('.step button');
- btns.forEach((b,index)=>b.onclick=()=>{
-  bag[+b.dataset.i].qty+=b.dataset.plus?1:-1;bag=bag.filter(c=>c.qty);
-  update();basket(false,index);
- });
- panel.scrollTop=oldTop;
- if(focus!=null)btns[Math.min(focus,btns.length-1)].focus({preventScroll:true});
- $('#summary').onclick=checkout;
-}
-$('#bagBtn').onclick=()=>basket();
-function checkout(){
- show('checkout','<h2 id="heading">Podsumowanie</h2><div class="flex">Produkty <b>'+price(subtotal())+'</b></div><h3>Forma dostawy</h3><label class="check"><input type="radio" name="delivery" value="0">Odbiór w Gdańsku · bezpłatnie</label><label class="check"><input type="radio" name="delivery" value="19">Kurier na terenie Polski · 19 zł</label>'+(gift?'<p>Opakowanie prezentowe · bezpłatnie</p>'+(note.trim()?'<div class="note"></div>':''):'')+'<div class="flex total">Razem <b></b></div><p>To symulacja. Nie musisz podawać adresu ani danych do płatności.</p><button class="solid" id="confirm">Zamów w wersji demo '+icon('arrow')+'</button>');
- if($('.checkout .note'))$('.checkout .note').textContent=note;
- const total=$('.checkout .total b');
- total.textContent=price(subtotal()+delivery);
- all('[name=delivery]').forEach(r=>{
- r.checked=+r.value===delivery;
- r.onchange=()=>{delivery=+r.value;total.textContent=price(subtotal()+delivery)};
- });
- $('#confirm').onclick=()=>{
-  bag=[];gift=false;note='';delivery=0;trail=[];update();
-  show('done','<h2 id="heading">Dziękujemy</h2><p>Wartość próbnego zamówienia wyniosła '+total.textContent+'.</p><p>To koniec symulacji. Nie pobraliśmy płatności ani nie wysłaliśmy zamówienia.</p><button class="solid">Zamknij</button>',false);
-  $('.done .solid').onclick=()=>panel.close();
- };
-}
 function quiz(budget=null,style=null){
  const question=budget===null?'Jaki masz budżet?':'Jaki styl lubi ta osoba?';
  const choices=budget===null?['Do 1 000 zł','Do 1 500 zł','Do 2 000 zł','Bez limitu']:['Delikatne perły','Głęboka zieleń','Rzeźbiarskie złoto'];

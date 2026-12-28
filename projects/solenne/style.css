@@ -10,15 +10,15 @@ body,h1,h2,h3,p,fieldset{margin:0}
 body{background:var(--ivory);color:var(--ink);font:500 16px/1.6 Manrope,sans-serif}
 ::selection{background:var(--maroon);color:white}
 button,a{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button,select,input,textarea{font:inherit;color:inherit;border:0;padding:0;border-radius:0;background:none}
+button,select,input{font:inherit;color:inherit;border:0;padding:0;border-radius:0;background:none}
 button:disabled{opacity:.5;cursor:default}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 img{display:block;width:100%;user-select:none;-webkit-user-drag:none;object-fit:cover}
 .skip{position:fixed;top:-150px;background:white;padding:10px;z-index:40}
 .skip:focus{top:0}
 .sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
-header,nav,.tools,.hero-end,.slider,.solid,.outline,.link,.icon,#featured,.toolbar,.sorts,.tabs,.sorts label,.head,.text-btn,.collections span,.panel-top,.flex,.step,.sizes,.buy,.thumbs,.search-field,.choice,.check{display:flex;align-items:center}
+header,nav,.tools,.hero-end,.slider,.solid,.outline,.link,.icon,#featured,.toolbar,.sorts,.tabs,.sorts label,.head,.text-btn,.collections span,.panel-top,.related,.thumbs,.search-field,.choice{display:flex;align-items:center}
 [hidden]{display:none!important}
 header{position:fixed;top:0;left:0;right:0;height:clamp(84px,11svh,126px);z-index:25;justify-content:space-between;padding:0 var(--edge);color:var(--ivory);border-bottom:1px solid #fff9ef40;transition:background .45s,height .45s,color .45s}
 header.paper{height:68px;color:var(--ink);background:var(--ivory);border-color:var(--line)}
@@ -32,7 +32,6 @@ nav a:hover:after,.tabs button:is(:hover,[aria-pressed=true]):after,.text-btn:ho
 .icon{justify-content:center;min-width:44px;height:44px;position:relative}
 .icon svg{transition:transform .4s var(--ease)}
 .icon:hover svg{transform:scale(1.13)}
-#bagBtn{gap:8px;font-size:15px}
 #likesBtn i{position:absolute;top:9px;right:6px;background:currentColor;width:6px;height:6px;border-radius:50%}
 .navToggle{display:none}
 .hero{height:100svh;min-height:640px;position:relative;color:var(--ivory);background:#270a0a;overflow:hidden;touch-action:pan-y pinch-zoom}
@@ -78,7 +77,7 @@ h2{font-size:clamp(48px,5.6vw,128px)}
 #featured svg{rotate:-45deg;width:26px}
 #featured:hover svg{transform:translateX(5px)}
 .block{padding:clamp(72px,8vw,180px) var(--edge)}
-.head,.toolbar,.flex{justify-content:space-between;gap:18px}
+.head,.toolbar{justify-content:space-between;gap:18px}
 .text-btn{gap:8px;font-size:14px}
 .text-btn svg{width:16px}
 .toolbar{margin:42px 0 32px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:15px}
@@ -181,32 +180,16 @@ dialog.detail{width:min(94vw,1110px);height:fit-content;max-height:94dvh;margin:
 .product-info h2{margin:13px 0}
 .product-info>.price{font-size:21px}
 .product-info p{font-size:15px}
-.product-info .flex{margin-top:22px;font-size:15px}
 .product-info .text-btn{font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.sizes{gap:8px;flex-wrap:wrap;margin:8px 0}
-.sizes button{border:1px solid var(--line);font-size:14px;min-width:45px;padding:4px 11px;height:44px}
-.sizes button[aria-pressed=true]:focus-visible{outline-color:var(--maroon)}
-.sizes button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
-.buy{gap:10px;padding:13px 0 21px}
-.buy .solid{margin:0;flex:1;min-width:0;padding:0 15px}
-.buy .love{width:55px;position:static;border:1px solid var(--line);height:56px}
+.related{gap:10px;padding:13px 0 21px}
+.related .outline{margin:0;flex:1;min-width:0;padding:0 12px;gap:12px}
+.related .outline:hover{background:#eee5da}
+.related .love{width:55px;position:static;border:1px solid var(--line);height:56px;flex-shrink:0}
 summary{cursor:pointer;list-style:none;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';float:right}
 details[open] summary:after{content:'–'}
 details p{font-size:14px}
-.item-info{flex:1}
-.step{justify-content:space-between;gap:5px;font-weight:550;font-size:14px;margin-top:8px}
-.step button{width:38px;display:grid;place-items:center;height:38px;border:1px solid var(--line)}
-.step svg{width:16px}
-.step span{margin-left:auto}
-.check{gap:12px;cursor:pointer;padding:15px 0;min-height:52px}
-.check input{width:18px;height:18px;accent-color:var(--maroon);margin:0}
-textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);resize:vertical;min-height:94px}
-.note{padding:23px;background:#f2eade;margin:16px 0;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap;font:italic 400 21px/1.5 Bodoni}
-.note:before{content:'SOLENNE';display:block;letter-spacing:.15em;font:normal 500 15px Bodoni;letter-spacing:.15em;margin-bottom:12px}
-.total{border-top:1px solid var(--line);padding-top:14px;margin-top:12px;font-size:18px}
-.content small{display:block;font-size:13px;color:var(--sub);margin-top:12px}
 .choice{padding:15px 0;border-bottom:1px solid var(--line);justify-content:space-between;width:100%}
 .choice:hover{color:var(--maroon)}
 .choice svg{width:25px}
@@ -244,8 +227,6 @@ footer div{min-width:0}
 :root{scroll-padding-top:60px;--edge:5vw}
 header,header.paper{height:64px}
 header .wordmark{font-size:clamp(20px,5.2vw,31px);letter-spacing:.11em}
-#searchBtn{position:fixed;left:calc(var(--edge) + 31px)}
-#bagBtn{min-width:39px;gap:2px;font-size:13px}
 .tools{margin-right:-4px}
 .tools svg,.navToggle svg{width:21px}
 .hero{height:100svh;min-height:590px}
@@ -312,7 +293,6 @@ dialog.detail{width:100%;height:100dvh;max-height:100dvh}
 .mini img{width:73px}
 .mini,.mini>button:first-child{gap:12px}
 .mini .name{font-size:19px}
-.step button{width:36px}
 }
 @media(max-width:480px){
 .tabs{display:grid;grid-template-columns:repeat(3,max-content);gap:0 6vw;justify-content:space-between}
@@ -321,13 +301,14 @@ dialog.detail{width:100%;height:100dvh;max-height:100dvh}
 @media(max-width:370px){
 header .wordmark{font-size:18px}
 .tools .icon{min-width:36px}
-#searchBtn{left:calc(var(--edge) + 24px)}
 .slider{gap:5px}
 .slider .icon{min-width:37px}
 #featured{min-width:48px}
 .track{width:10vw}
 .sorts{font-size:12px}
 .card-btn .name{font-size:17px}
+.related .outline{gap:6px;padding:0 6px;font-size:13px}
+.related .outline svg{width:21px}
 }
 @media(max-height:520px) and (orientation:landscape){
 .hero{min-height:355px}
