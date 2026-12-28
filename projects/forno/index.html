@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5df">
+<title>Forno! — Pizzeria neapolitańska na Kazimierzu</title>
+<meta name="description" content="Osiem pizz w neapolitańskim stylu. Poznaj Forno! na krakowskim Kazimierzu. Projekt koncepcyjny.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E🍕%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="tom" viewBox="0 0 118 105">
+<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.7" fill="none">
+<path d="M54 23C36 9 10 21 9 50 7 76 27 94 52 92 79 101 109 83 107 49 106 23 84 8 63 22"/>
+<path d="M56 20Q44 1 28 8L44 20Q31 22 26 31L49 26 44 38 59 28 72 35 68 25 86 28Q79 17 67 18L77 7Q63 6 56 20Z" fill="currentColor"/>
+<path d="M34 62q19 29 47 0M30 65l7-6M78 59l7 6M16 49q0-12 8-16"/>
+<g fill="currentColor" stroke="none"><ellipse cx="45" cy="51" rx="4" ry="8"/><ellipse cx="68" cy="51" rx="4" ry="8"/></g>
+<path d="M1 22l6 4M7 10l8 9M91 11l6-6M100 18l11-6"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#menu">Przejdź do menu</a>
+<header><a class="brand" href="#start">Forno!</a><nav aria-label="Nawigacja"><a href="#menu">Menu</a><a href="#pol-na-pol">Pół na pół</a><a href="#historia">O nas</a><a href="#galeria">Galeria</a></nav>
+<div class="tools"><a class="pill visit" href="#kontakt"><svg aria-hidden="true"><use href="#pin"/></svg>Odwiedź nas</a><button id="openNav" aria-label="Nawigacja"><svg><use href="#bars"/></svg></button></div></header>
+<main>
+<section class="hero" id="start">
+<div class="intro">
+<h1>Ciao,<button class="tom" aria-label="Rozsyp bazylię"><svg><use href="#tom"/></svg></button><br> pizza!</h1>
+<p>Neapol na krakowskim Kazimierzu.<br>48 godzin wyrastania, 90 sekund w piecu.</p>
+<a class="pill cta" href="#menu">Zobacz menu <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="wheel" role="region" aria-label="Osiem pizz z naszej karty">
+<div class="show">
+<button id="choose" aria-label="Zobacz skład pizzy Diavola"><img id="pie" alt="Diavola" src="assets/diavola.webp" fetchpriority="high"></button>
+<button class="tag" aria-haspopup="dialog"><svg viewBox="0 0 140 140"><path id="badge"/></svg><span>od <strong>39 zł</strong></span></button>
+</div>
+<div class="flavor"><button class="round prev" aria-label="Poprzednia pizza"><svg><use href="#arrow"/></svg></button>
+<button id="name">Diavola</button>
+<button class="round next" aria-label="Następna pizza"><svg><use href="#arrow"/></svg></button>
+<button id="motion" class="quiet" aria-label="Wstrzymaj animacje"><svg><use href="#pause"/></svg></button></div></div>
+<div class="flying" aria-hidden="true"><img src="assets/leaf.webp" alt=""><img src="assets/chili.webp" alt=""><img src="assets/basil.webp" alt=""><img src="assets/tomato.webp" alt=""></div>
+</section>
+<div class="checks"></div>
+<section id="menu" class="block">
+<div class="topline"><h2>Menu</h2><div class="filters" role="group" aria-label="Filtry menu"><button aria-pressed="true">Wszystkie</button><button aria-pressed="false">Bez mięsa</button><button aria-pressed="false">Pikantne</button><button aria-pressed="false">Bianca</button></div></div>
+<div class="pizzas"></div>
+</section>
+<section class="duo block" id="pol-na-pol">
+<div class="duo-plate"><div class="half"><img src="assets/parma.webp" alt=""><img src="assets/quattro.webp" alt=""></div>
+<button class="round left" aria-label="Zmień lewą połówkę"><svg><use href="#arrow"/></svg></button><button class="round right" aria-label="Zmień prawą połówkę"><svg><use href="#arrow"/></svg></button></div>
+<div class="mix"><span class="script">A może dwie?</span><h2>Pół na pół</h2><p>Wybierz dwa smaki. Cena to koszt droższej pizzy plus 2 zł.</p>
+<div class="pair"><label>Lewa połowa<select id="left"></select></label><label>Prawa połowa<select id="right"></select></label></div>
+<button class="pill" id="custom">Zobacz skład <b aria-live="polite"></b></button></div>
+</section>
+<section id="historia" class="story block">
+<div class="oven"><img loading="lazy" src="assets/oven.webp" alt="Pizza na łopacie przy ogniu w piecu"></div>
+<div><span class="script">O nas</span><h2>Wszystko<br>zaczyna się<br>od ciasta.</h2><p>W Forno! każdy placek robimy ręcznie. Zaczynamy dwa dni wcześniej od włoskiej mąki, wody, soli i odrobiny drożdży. Resztę robi czas.</p>
+<p>Wystarczy półtorej minuty w rozgrzanym piecu, żeby brzegi urosły i złapały charakterystyczne ciemne cętki. Najlepiej smakują z oliwą, jeszcze przy stoliku.</p>
+<a href="#kontakt" class="pill">Wpadnij do nas <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section id="galeria" class="block"><div class="topline"><h2>Galeria</h2><span class="script">Od mąki po pierwszy kęs!</span></div><div class="photos"></div></section>
+</main>
+<div class="checks"></div>
+<footer id="kontakt" class="block"><div class="footer-grid"><a class="brand" href="#start">Forno!</a><div><h3>Tu jesteśmy</h3>Kraków, Kazimierz<br>ul. Pomidorowa 8<br><a href="mailto:ciao@forno.example">ciao@forno.example</a></div>
+<div><h3>Godziny otwarcia</h3>Pon. – czw. &nbsp; 12:00–22:00<br>Pt. – sob. &nbsp; 12:00–23:00<br>Niedz. &nbsp; 12:00–21:00</div>
+<a href="#start" class="round up" aria-label="Wróć na górę"><svg><use href="#arrow"/></svg></a></div>
+<p class="demo">Projekt do portfolio. Pizzeria i adres są fikcyjne.</p></footer>
+<dialog id="modal" aria-labelledby="modalName"><button class="round close" aria-label="Zamknij"><svg><use href="#close"/></svg></button><div class="inside"></div></dialog>
+<script src="app.js"></script>
+</body></html>

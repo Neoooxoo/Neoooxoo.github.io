@@ -20,6 +20,26 @@ const projects = [
     },
     tools: ['HTML', 'CSS', 'JavaScript']
   },
+  {
+    name: 'Forno!',
+    url: 'forno/index.html',
+    kind: { pl: 'Strona koncepcyjna', en: 'Concept website' },
+    description: {
+      pl: 'Strona fikcyjnej pizzerii neapolitańskiej na krakowskim Kazimierzu. Przejrzyj menu ośmiu pizz i sprawdź ich składniki.',
+      en: 'A site for a fictional Neapolitan pizzeria in Kraków’s Kazimierz district. Explore eight pizzas and see what goes into each one.'
+    },
+    tools: ['HTML', 'CSS', 'JavaScript']
+  },
+  {
+    name: 'Solenne',
+    url: 'solenne/index.html',
+    kind: { pl: 'Sklep demonstracyjny', en: 'Demo storefront' },
+    description: {
+      pl: 'Sklep demonstracyjny gdańskiej pracowni jubilerskiej. Odkryj kolekcje Perla, Selva i Terra oraz obejrzyj biżuterię z bliska.',
+      en: 'A demo storefront for a jewelry studio in Gdańsk. Explore the Perla, Selva, and Terra collections and take a closer look at each piece.'
+    },
+    tools: ['HTML', 'CSS', 'JavaScript']
+  },
 ];
 
 function addProject(project, index) {
