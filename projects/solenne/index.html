@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solenne — Biżuteria z pracowni w Gdańsku</title>
+<meta name="description" content="Solenne. Kolekcje Perla, Selva i Terra. Poznaj współczesną biżuterię z perłami, szmaragdami i młotkowanym złotem. Sklep demonstracyjny.">
+<meta name="theme-color" content="#280908">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23351210'/%3E%3Ctext font-family='serif' font-size='51' fill='%23f8f3ec' x='18' y='49'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 32 24"><path d="M1 12h29M21 3l9 9-9 9"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.2 7.5h15.6l1 14H3.2zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.6C-2 6.1 6-1.6 12 5.3c6-6.9 14 0.8 8.3 7.3Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="mark" viewBox="0 0 80 80"><g transform="translate(40 40)"><ellipse rx="11" ry="38"/><ellipse rx="11" ry="38" transform="rotate(45)"/><ellipse rx="11" ry="38" transform="rotate(90)"/><ellipse rx="11" ry="38" transform="rotate(135)"/></g></symbol>
+</defs>
+</svg>
+<a class="skip" href="#sklep">Przejdź do produktów</a>
+<header>
+<nav aria-label="Nawigacja główna"><a href="#sklep" data-all>Sklep</a><a href="#kolekcje">Kolekcje</a><a href="#pracownia">Pracownia</a></nav>
+<button class="navToggle icon" aria-label="Otwórz nawigację"><svg><use href="#menu"/></svg></button>
+<a class="wordmark" href="#start">Solenne</a>
+<div class="tools">
+<button id="searchBtn" class="icon" aria-label="Szukaj"><svg><use href="#search"/></svg></button>
+<button id="likesBtn" class="icon" aria-label="Ulubione"><svg><use href="#heart"/></svg><i hidden></i></button>
+<button id="bagBtn" class="icon" aria-label="Torba"><svg><use href="#bag"/></svg><span>0</span></button>
+</div>
+</header>
+<main>
+<section class="hero" id="start" aria-label="Kolekcje biżuterii">
+<div class="scene">
+<div class="slide active"><img src="assets/ear.webp" alt="Złoty kolczyk z perłą barokową" fetchpriority="high"></div>
+<div class="slide"><img src="assets/ring.webp" alt="Złoty pierścionek ze szmaragdem"></div>
+<div class="slide"><img src="assets/neck.webp" alt="Młotkowany medalion na złotym łańcuszku"></div>
+</div>
+<div class="campaign">
+<p class="overline"><span></span><b>Kolekcja Perla</b></p>
+<h1><span>W świetle</span><em>pereł</em></h1>
+<a class="solid" id="discover" href="#sklep">Odkryj kolekcję <svg><use href="#arrow"/></svg></a>
+</div>
+<button id="spot" aria-label="Zobacz kolczyki Perla"><svg><use href="#plus"/></svg></button>
+<div class="hero-end">
+<div class="slider"><button class="prev icon" aria-label="Poprzednia kolekcja"><svg><use href="#arrow"/></svg></button>
+<span id="count">01</span><div class="track"><div></div></div><span>03</span>
+<button class="next icon" aria-label="Następna kolekcja"><svg><use href="#arrow"/></svg></button>
+<button id="motion" class="icon" aria-label="Wstrzymaj animacje"><svg><use href="#pause"/></svg></button></div>
+<button id="featured"><span>Kolczyki Perla</span><svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section class="block" id="sklep">
+<div class="head"><h2>Biżuteria</h2><button class="text-btn" id="clear" hidden>Pokaż wszystko <svg><use href="#close"/></svg></button></div>
+<div class="toolbar">
+<div role="group" aria-label="Rodzaj biżuterii" class="tabs"></div>
+<div class="sorts"><label><span class="sr">Kolekcja</span><select id="family"><option value="-1">Wszystkie kolekcje</option><option value="0">Perla</option><option value="1">Selva</option><option value="2">Terra</option></select><svg><use href="#down"/></svg></label>
+<label><span class="sr">Sortuj</span><select id="sort"><option value="0">Polecane</option><option value="1">Cena rosnąco</option><option value="2">Cena malejąco</option></select><svg><use href="#down"/></svg></label></div>
+</div>
+<div class="grid" aria-live="polite"></div>
+<button id="more" class="outline">Pokaż więcej <svg><use href="#plus"/></svg></button>
+</section>
+<section id="kolekcje">
+<div class="block head"><h2>Kolekcje</h2><svg class="rosette"><use href="#mark"/></svg></div>
+<div class="collections">
+<a href="#sklep" data-family="0"><img loading="lazy" src="assets/luna.webp" alt="Złoto i perły na bordowej tkaninie"><div><h3>Perla</h3><span>Odkryj kolekcję <svg><use href="#arrow"/></svg></span></div></a>
+<a href="#sklep" data-family="1"><img loading="lazy" src="assets/olive.webp" alt="Szmaragdy na zielonym marmurze"><div><h3>Selva</h3><span>Odkryj kolekcję <svg><use href="#arrow"/></svg></span></div></a>
+<a href="#sklep" data-family="2"><img loading="lazy" src="assets/stone.webp" alt="Złoto na wulkanicznej skale"><div><h3>Terra</h3><span>Odkryj kolekcję <svg><use href="#arrow"/></svg></span></div></a>
+</div>
+</section>
+<section id="pracownia" class="block atelier">
+<div class="atelier-photo"><img loading="lazy" src="assets/bench.webp" alt="Ręczne wykańczanie pierścionka przy stole złotniczym"></div>
+<div class="atelier-text"><p class="overline">Pracownia w Gdańsku</p><h2>Ślad <em>dłoni</em></h2>
+<p>W naszej pracowni nad Motławą najpierw oglądamy kamień. Obracamy go w świetle, szukamy najciekawszego kąta i dopiero wtedy szkicujemy oprawę.</p>
+<p>Perły dobieramy w pary, a złote medaliony wykuwamy ręcznie. Dlatego na każdym z nich światło układa się trochę inaczej.</p>
+<a href="#kontakt" class="link">Kontakt z pracownią <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="gift">
+<div class="gift-copy"><p class="overline">Na prezent</p><h2>Osobisty <em>akcent</em></h2><p>Do pudełka Solenne dołączymy kartkę z Twoimi słowami. W torbie zaznacz opcję „Na prezent” i wpisz dedykację.</p>
+<button class="link" id="findGift">Pomóż mi wybrać <svg><use href="#arrow"/></svg></button></div>
+<img loading="lazy" src="assets/gift.webp" alt="Bordowe pudełko prezentowe Solenne">
+</section>
+</main>
+<footer id="kontakt" class="block">
+<div><a class="wordmark" href="#start">Solenne</a><p>Pracownia jubilerska w Gdańsku</p></div>
+<div><h3>Butik</h3><a href="#sklep" data-all>Wszystkie produkty</a><a href="#kolekcje">Kolekcje</a><button data-likes>Ulubione</button></div>
+<div><h3>Pomoc</h3><button data-guide>Rozmiary pierścionków</button><button data-info>Dostawa i pakowanie</button><button data-pause>Wstrzymaj animacje</button></div>
+<div><h3>Kontakt</h3><a href="mailto:atelier@solenne.example">atelier@solenne.example</a><p>Pon. – pt. &nbsp; 10:00–18:00</p></div>
+<small>Solenne · Fikcyjna marka w projekcie do portfolio. Sklep demonstracyjny.</small>
+</footer>
+<dialog id="panel" aria-labelledby="heading"><div class="panel-top"><button class="back icon" aria-label="Wróć"><svg><use href="#arrow"/></svg></button><button class="close icon" aria-label="Zamknij"><svg><use href="#close"/></svg></button></div><div class="content"></div></dialog>
+<div id="status" role="status" class="sr"></div>
+<script src="app.js"></script>
+</body></html>
